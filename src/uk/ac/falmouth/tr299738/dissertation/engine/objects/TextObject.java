@@ -1,19 +1,22 @@
 package uk.ac.falmouth.tr299738.dissertation.engine.objects;
 
+import javax.microedition.lcdui.Font;
 import javax.microedition.lcdui.Graphics;
 
 public class TextObject extends RenderableObject
 {
 	private String text;
 	private int textColour;
+	private Font font;
 	
 	private int xPosition;
 	private int yPosition;
 	
-	public TextObject(String initialText, int startingTextColour, int startingX, int startingY)
+	public TextObject(String initialText, int startingTextColour, Font startingFont, int startingX, int startingY)
 	{
 		text = initialText;
 		textColour = startingTextColour;
+		font = startingFont;
 		
 		xPosition = startingX;
 		yPosition = startingY;
@@ -39,5 +42,13 @@ public class TextObject extends RenderableObject
 	public int GetY() 
 	{
 		return yPosition;
+	}
+
+	public int GetWidth() {
+		return font.stringWidth(text);
+	}
+
+	public int GetHeight() {
+		return font.getHeight();
 	}
 }

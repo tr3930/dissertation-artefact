@@ -49,4 +49,15 @@ public class ImageObject extends RenderableObject
 	{
 		return yPosition;
 	}
+
+	public int GetWidth() 
+	{
+		return image.getWidth();
+	}
+
+	public int GetHeight() 
+	{
+		// TODO Auto-generated method stub
+		return image.getHeight();
+	}
 }

@@ -4,12 +4,14 @@ import javax.microedition.lcdui.game.GameCanvas;
 import javax.microedition.lcdui.Graphics;
 
 import uk.ac.falmouth.tr299738.dissertation.engine.objects.*;
+import uk.ac.falmouth.tr299738.dissertation.engine.input.*;
 
-//This is the main display canvas. It contains functions to abstract the rendering of each frame so that it does not
-//need to be handled in the game logic
 public class MainGameCanvas extends GameCanvas
 {
 	private Graphics graphics = getGraphics();
+	
+	private boolean[] pressedKeys = new boolean[17];
+	
 	
 	public MainGameCanvas(boolean suppressKeyEvents) 
 	{
@@ -26,5 +28,20 @@ public class MainGameCanvas extends GameCanvas
 			objects[i].RenderObject(graphics);
 		}
 		flushGraphics();
+	}
+	
+	public boolean IsKeyPressed(int keyCode)
+	{
+		return pressedKeys[keyCode];
+	}
+	
+	protected void keyPressed(int pressedKeyCode)
+	{
+		pressedKeys[Keycodes.ConvertRawCanvasKeycode(pressedKeyCode)] = true;
+	}
+	
+	protected void keyReleased(int pressedKeyCode)
+	{
+		pressedKeys[Keycodes.ConvertRawCanvasKeycode(pressedKeyCode)] = false;
 	}
 }

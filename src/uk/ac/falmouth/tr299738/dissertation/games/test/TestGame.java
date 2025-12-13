@@ -4,7 +4,7 @@ import javax.microedition.lcdui.Display;
 import javax.microedition.lcdui.Font;
 import javax.microedition.lcdui.Graphics;
 
-import uk.ac.falmouth.tr299738.dissertation.engine.graphics.DisplayCanvas;
+import uk.ac.falmouth.tr299738.dissertation.engine.canvas.MainGameCanvas;
 import uk.ac.falmouth.tr299738.dissertation.engine.objects.ImageObject;
 import uk.ac.falmouth.tr299738.dissertation.engine.objects.RenderableObject;
 import uk.ac.falmouth.tr299738.dissertation.engine.objects.SpriteObject;
@@ -12,12 +12,12 @@ import uk.ac.falmouth.tr299738.dissertation.engine.objects.TextObject;
 
 public class TestGame implements Runnable
 {	
-	DisplayCanvas displayCanvas;
+	MainGameCanvas displayCanvas;
 	SpriteObject testObject = new SpriteObject("/test_sprite.png", 0, 0);
 	TextObject testText = new TextObject("This is a test", 0xFFFFFF, 
 			Font.getFont(Font.FACE_SYSTEM, Font.STYLE_BOLD, Font.SIZE_LARGE), 0, 0);
 	
-	public TestGame(DisplayCanvas canvas)
+	public TestGame(MainGameCanvas canvas)
 	{
 		displayCanvas = canvas;
 	}

@@ -4,12 +4,12 @@ import javax.microedition.lcdui.Display;
 import javax.microedition.midlet.MIDlet;
 import javax.microedition.midlet.MIDletStateChangeException;
 
-import uk.ac.falmouth.tr299738.dissertation.engine.graphics.*;
+import uk.ac.falmouth.tr299738.dissertation.engine.canvas.*;
 import uk.ac.falmouth.tr299738.dissertation.games.test.TestGame;
 
 public class Main extends MIDlet
 {
-	private static DisplayCanvas displayCanvas;
+	private static MainGameCanvas displayCanvas;
 	
 	protected void destroyApp(boolean arg0) throws MIDletStateChangeException {
 		
@@ -20,7 +20,7 @@ public class Main extends MIDlet
 	}
 
 	protected void startApp() throws MIDletStateChangeException {
-		displayCanvas = new DisplayCanvas(false);
+		displayCanvas = new MainGameCanvas(false);
 		Display display = Display.getDisplay(this);
 		display.setCurrent(displayCanvas);
 		

@@ -11,6 +11,7 @@ import uk.ac.falmouth.tr299738.dissertation.engine.objects.RenderableObject;
 import uk.ac.falmouth.tr299738.dissertation.engine.objects.SpriteObject;
 import uk.ac.falmouth.tr299738.dissertation.engine.objects.TextObject;
 
+//A test game for quickly testing new engine functionalities
 public class TestGame implements Runnable
 {	
 	MainGameCanvas mainGameCanvas;

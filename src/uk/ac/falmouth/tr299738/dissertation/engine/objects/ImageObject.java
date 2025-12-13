@@ -5,6 +5,7 @@ import java.io.IOException;
 import javax.microedition.lcdui.Graphics;
 import javax.microedition.lcdui.Image;
 
+//Renderable object for images
 public class ImageObject extends RenderableObject
 {
 	private Image image;

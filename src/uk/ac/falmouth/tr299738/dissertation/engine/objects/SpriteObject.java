@@ -6,6 +6,7 @@ import javax.microedition.lcdui.Graphics;
 import javax.microedition.lcdui.Image;
 import javax.microedition.lcdui.game.Sprite;
 
+//Renderable object for sprites
 public class SpriteObject extends RenderableObject
 {
 	private Sprite sprite;

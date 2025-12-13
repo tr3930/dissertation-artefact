@@ -3,6 +3,7 @@ package uk.ac.falmouth.tr299738.dissertation.engine.objects;
 import javax.microedition.lcdui.Font;
 import javax.microedition.lcdui.Graphics;
 
+//A renderable object for text
 public class TextObject extends RenderableObject
 {
 	private String text;

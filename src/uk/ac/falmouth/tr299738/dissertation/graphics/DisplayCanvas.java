@@ -27,5 +27,4 @@ public class DisplayCanvas extends GameCanvas
 		}
 		flushGraphics();
 	}
-
 }

@@ -25,6 +25,7 @@ public class TextObject extends RenderableObject
 	public void RenderObject(Graphics graphics) 
 	{
 		graphics.setColor(textColour);
+		graphics.setFont(font);
 		graphics.drawString(text, xPosition, yPosition, 0);
 	}
 

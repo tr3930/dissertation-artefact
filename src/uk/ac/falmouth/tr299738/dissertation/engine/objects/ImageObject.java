@@ -33,4 +33,18 @@ public class ImageObject extends RenderableObject
 	{
 		graphics.drawImage(image, xPosition, yPosition, 0);
 	}
+
+	public void MoveObject(int newX, int newY) 
+	{
+		xPosition = newX;
+		yPosition = newY;
+	}
+
+	public int GetX() {
+		return xPosition;
+	}
+
+	public int GetY() {
+		return yPosition;
+	}
 }

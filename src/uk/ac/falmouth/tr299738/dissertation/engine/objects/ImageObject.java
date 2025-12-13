@@ -1,0 +1,36 @@
+package uk.ac.falmouth.tr299738.dissertation.engine.objects;
+
+import java.io.IOException;
+
+import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.Image;
+
+public class ImageObject extends RenderableObject
+{
+	private Image image;
+	
+	private int xPosition;
+	private int yPosition;
+	
+	private float width;
+	private float height;
+	
+	public ImageObject(String imagePath, int startingX, int startingY)
+	{
+		try
+		{
+			image = Image.createImage(imagePath);
+		}
+		catch (IOException exception)
+		{
+			
+		}
+		xPosition = startingX;
+		yPosition = startingY;
+	}
+	
+	public void RenderObject(Graphics graphics)
+	{
+		graphics.drawImage(image, xPosition, yPosition, 0);
+	}
+}

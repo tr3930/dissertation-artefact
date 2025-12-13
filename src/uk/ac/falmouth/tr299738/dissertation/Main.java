@@ -4,10 +4,8 @@ import javax.microedition.lcdui.Display;
 import javax.microedition.midlet.MIDlet;
 import javax.microedition.midlet.MIDletStateChangeException;
 
-import uk.ac.falmouth.tr299738.dissertation.engine.objects.ImageObject;
-import uk.ac.falmouth.tr299738.dissertation.engine.objects.RenderableObject;
+import uk.ac.falmouth.tr299738.dissertation.engine.graphics.*;
 import uk.ac.falmouth.tr299738.dissertation.games.test.TestGame;
-import uk.ac.falmouth.tr299738.dissertation.graphics.*;
 
 public class Main extends MIDlet
 {

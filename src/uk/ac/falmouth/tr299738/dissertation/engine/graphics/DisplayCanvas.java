@@ -1,4 +1,4 @@
-package uk.ac.falmouth.tr299738.dissertation.graphics;
+package uk.ac.falmouth.tr299738.dissertation.engine.graphics;
 
 import javax.microedition.lcdui.game.GameCanvas;
 import javax.microedition.lcdui.Graphics;

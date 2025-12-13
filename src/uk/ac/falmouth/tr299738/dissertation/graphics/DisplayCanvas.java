@@ -11,14 +11,15 @@ public class DisplayCanvas extends GameCanvas
 {
 	private Graphics graphics = getGraphics();
 	
-	public DisplayCanvas(boolean suppressKeyEvents) {
+	public DisplayCanvas(boolean suppressKeyEvents) 
+	{
 		super(suppressKeyEvents);
-		// TODO Auto-generated constructor stub
+		setFullScreenMode(true);
 	}
 	
-	public void UpdateDisplay(RenderableObject[] objects)
+	public void UpdateDisplay(RenderableObject[] objects, int backgroundColour)
 	{
-		graphics.setColor(0x234623);
+		graphics.setColor(backgroundColour);
 		graphics.fillRect(0, 0, getWidth(), getHeight());
 		for (int i = 0; i < objects.length; i++)
 		{

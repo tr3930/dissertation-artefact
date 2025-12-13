@@ -1,0 +1,43 @@
+package uk.ac.falmouth.tr299738.dissertation.engine.objects;
+
+import javax.microedition.lcdui.Graphics;
+
+public class TextObject extends RenderableObject
+{
+	private String text;
+	private int textColour;
+	
+	private int xPosition;
+	private int yPosition;
+	
+	public TextObject(String initialText, int startingTextColour, int startingX, int startingY)
+	{
+		text = initialText;
+		textColour = startingTextColour;
+		
+		xPosition = startingX;
+		yPosition = startingY;
+	}
+	
+	public void RenderObject(Graphics graphics) 
+	{
+		graphics.setColor(textColour);
+		graphics.drawString(text, xPosition, yPosition, 0);
+	}
+
+	public void MoveObject(int newX, int newY) 
+	{
+		xPosition = newX;
+		yPosition = newY;
+	}
+
+	public int GetX() 
+	{
+		return xPosition;
+	}
+
+	public int GetY() 
+	{
+		return yPosition;
+	}
+}

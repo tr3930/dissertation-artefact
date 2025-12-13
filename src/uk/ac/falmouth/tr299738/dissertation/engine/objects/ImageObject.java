@@ -40,11 +40,13 @@ public class ImageObject extends RenderableObject
 		yPosition = newY;
 	}
 
-	public int GetX() {
+	public int GetX() 
+	{
 		return xPosition;
 	}
 
-	public int GetY() {
+	public int GetY() 
+	{
 		return yPosition;
 	}
 }

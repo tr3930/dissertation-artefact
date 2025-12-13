@@ -4,12 +4,14 @@ import javax.microedition.lcdui.Display;
 
 import uk.ac.falmouth.tr299738.dissertation.engine.objects.ImageObject;
 import uk.ac.falmouth.tr299738.dissertation.engine.objects.RenderableObject;
+import uk.ac.falmouth.tr299738.dissertation.engine.objects.TextObject;
 import uk.ac.falmouth.tr299738.dissertation.graphics.DisplayCanvas;
 
 public class TestGame implements Runnable
 {
 	DisplayCanvas displayCanvas;
 	ImageObject testObject = new ImageObject("/test_sprite.png", 0, 0);
+	TextObject testText = new TextObject("This is a test", 0xFFFFFF, 0, 0);
 	
 	public TestGame(DisplayCanvas canvas)
 	{
@@ -45,8 +47,8 @@ public class TestGame implements Runnable
 				exception.printStackTrace();
 			}
 			
-			RenderableObject[] objects = {testObject};
-			displayCanvas.UpdateDisplay(objects);
+			RenderableObject[] objects = {testObject, testText};
+			displayCanvas.UpdateDisplay(objects, 0xa4adff);
 		}
 	}
 

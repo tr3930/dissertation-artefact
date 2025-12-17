@@ -1,5 +1,19 @@
-# comp302-303-artefact-2304897
+# COMP302/303 Artefact - Java ME
+## Overview of the artefact
+This artefact is an application programmed in Java Micro Edition targetting the [MIDP 2.0](https://docs.oracle.com/javame/config/cldc/ref-impl/midp2.0/jsr118/overview-summary.html) platform. It consists of four games designed to assess the useability of Java-capable feature phones. 
 
+The application is comprised of two major components: a simple framework consisting of various functions required for the games to function such as input handling and rendering to the screen. The other major component will be the four games, making use of this framework. 
+
+UML Class Diagram for the basic framework. ExampleGame represents a game interacting with this system that uses both TextObjects and SpriteObjects.
+![UML Class Diagram](./media/uml.png)
+
+This program is designed for Java-capable mobile phones with a 240x320 screen and will be tested using the DefaultColorPhone device profile using the [Sun Wireless Toolkit](https://www.oracle.com/java/technologies/sun-java-wireless-toolkit.html) and using a Sony Ericsson Zylo.
+
+### Games present in the artefact
+#### Platformer
+#### Turn-based battle
+#### Falling block puzle
+#### Slide puzzle
 ## Setting up a Java ME development environment
 ### Linux
 **Running this in an Ubuntu 24.04 container is highly reccommended as I've encountered issues running this in other distributions**

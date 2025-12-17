@@ -29,27 +29,24 @@ public class TestGame implements Runnable
 		boolean isGameRunning = true;
 		while (isGameRunning)
 		{
-			int newX = testObject.GetX() + 1;
-			int newY;
-			if (mainGameCanvas.IsKeyPressed(Keycodes.KEY_CONFIRM))
+			int newX = testObject.GetX();
+			int newY = testObject.GetY();
+			if (mainGameCanvas.IsKeyPressed(Keycodes.KEY_UP))
 			{
-				newY = testObject.GetY() + 1;
+				newY--;
 			}
-			else
+			if (mainGameCanvas.IsKeyPressed(Keycodes.KEY_DOWN))
 			{
-				newY = testObject.GetY();
+				newY++;
 			}
-			
-			if (newX > mainGameCanvas.getWidth() - 32)
+			if (mainGameCanvas.IsKeyPressed(Keycodes.KEY_LEFT))
 			{
-				newX = 0;
+				newX--;
 			}
-			
-			if (newY > mainGameCanvas.getWidth() - 32)
+			if (mainGameCanvas.IsKeyPressed(Keycodes.KEY_RIGHT))
 			{
-				newY = 0;
+				newX++;
 			}
-			
 			testObject.MoveObject(newX, newY);
 			
 			try 

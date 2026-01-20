@@ -1,0 +1,80 @@
+package uk.ac.falmouth.tr299738.dissertation.games.fallingblock;
+
+import java.util.Vector;
+
+import uk.ac.falmouth.tr299738.dissertation.engine.canvas.MainGameCanvas;
+import uk.ac.falmouth.tr299738.dissertation.engine.input.Keycodes;
+
+//This class is the mainloop for the falling block game inspired by tetris
+public class FallingBlockGameMain implements Runnable
+{
+	MainGameCanvas mainGameCanvas;
+	
+	//This represents the grid the game will be played on
+	//Each cell contains a number representing the piece it contains
+	//0 is empty, anything else represents a piece of a certain colour
+	int[][] gameGrid = {{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+			{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+			{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+			{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+			{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+			{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+			{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+			{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+			{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+			{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+			{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+			{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+			{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+			{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+			{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+			{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+			{0, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
+	
+	//Contains the coordinates in the game grid that the current shape occupies
+	int[][] currentShape;
+	
+	
+	public void run() 
+	{
+		
+	}
+	
+	private int[] CheckDirectionalInput()
+	{
+		int[] directionalInput = {0, 0};
+		if (mainGameCanvas.IsKeyPressed(Keycodes.KEY_DOWN) || mainGameCanvas.IsKeyPressed(Keycodes.KEY_9))
+		{
+			directionalInput[0] -= 1;
+		}
+		
+		if (mainGameCanvas.IsKeyPressed(Keycodes.KEY_UP) || mainGameCanvas.IsKeyPressed(Keycodes.KEY_3))
+		{
+			directionalInput[0] += 1;
+		}
+		
+		if (mainGameCanvas.IsKeyPressed(Keycodes.KEY_LEFT) || mainGameCanvas.IsKeyPressed(Keycodes.KEY_4))
+		{
+			directionalInput[1] -= 1;
+		}
+		
+		if (mainGameCanvas.IsKeyPressed(Keycodes.KEY_RIGHT) || mainGameCanvas.IsKeyPressed(Keycodes.KEY_6))
+		{
+			directionalInput[1] += 1;
+		}
+		return directionalInput;
+	}
+	
+	private void DescendShape()
+	{
+		for (int i = 0; i < currentShape.length; i++)
+		{
+			
+		}
+	}
+	
+	private void MoveShapeHorizontal(boolean moveRight)
+	{
+		
+	}
+}

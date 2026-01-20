@@ -16,6 +16,7 @@ public class TestGame implements Runnable
 {	
 	MainGameCanvas mainGameCanvas;
 	SpriteObject testObject = new SpriteObject("/test_sprite.png", 0, 0);
+	ImageObject testUI = new ImageObject("/testui.png", 0, 0);
 	TextObject testText = new TextObject("This is a test", 0xFFFFFF, 
 			Font.getFont(Font.FACE_SYSTEM, Font.STYLE_BOLD, Font.SIZE_LARGE), 0, 0);
 	
@@ -58,7 +59,7 @@ public class TestGame implements Runnable
 				exception.printStackTrace();
 			}
 			
-			RenderableObject[] objects = {testObject, testText};
+			RenderableObject[] objects = {testObject, testText, testUI};
 			mainGameCanvas.UpdateDisplay(objects, 0xa4adff);
 		}
 	}

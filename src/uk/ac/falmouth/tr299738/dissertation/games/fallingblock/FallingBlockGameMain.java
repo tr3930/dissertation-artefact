@@ -40,6 +40,7 @@ public class FallingBlockGameMain implements Runnable
 		
 	}
 	
+	//Checks which direction keys have been pressed. Uses UP, DOWN, LEFT, RIGHT and 3, 9, 4, 6 keys
 	private int[] CheckDirectionalInput()
 	{
 		int[] directionalInput = {0, 0};
@@ -65,12 +66,31 @@ public class FallingBlockGameMain implements Runnable
 		return directionalInput;
 	}
 	
+	//Handles the moving down of a shape
 	private void DescendShape()
 	{
+		boolean landShape = false; //Will be set to true if the shape cannot
+		//move down any further
+		
 		for (int i = 0; i < currentShape.length; i++)
 		{
-			
+			if (currentShape[i][1] + 1 < gameGrid.length) //Check if the shape has reached the bottom
+			{
+				if (gameGrid[currentShape[i][1] + 1][currentShape[i][0]] != 0) //Check of there is an obstacle
+				{
+					for (int j = 0; j < currentShape.length; j++)
+					{
+						//if ()
+					}
+					landShape = true;
+				}
+			}
+			else
+			{
+				landShape = true;
+			}
 		}
+		
 	}
 	
 	private void MoveShapeHorizontal(boolean moveRight)

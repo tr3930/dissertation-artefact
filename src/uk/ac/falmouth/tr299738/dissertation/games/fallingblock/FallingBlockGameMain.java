@@ -4,11 +4,17 @@ import java.util.Vector;
 
 import uk.ac.falmouth.tr299738.dissertation.engine.canvas.MainGameCanvas;
 import uk.ac.falmouth.tr299738.dissertation.engine.input.Keycodes;
+import uk.ac.falmouth.tr299738.dissertation.engine.objects.*;
 
 //This class is the mainloop for the falling block game inspired by tetris
 public class FallingBlockGameMain implements Runnable
 {
 	MainGameCanvas mainGameCanvas;
+	
+	public FallingBlockGameMain(MainGameCanvas canvas)
+	{
+		mainGameCanvas = canvas;
+	}
 	
 	//This represents the grid the game will be played on
 	//Each cell contains a number representing the piece it contains
@@ -34,10 +40,13 @@ public class FallingBlockGameMain implements Runnable
 	//Contains the coordinates in the game grid that the current shape occupies
 	int[][] currentShape;
 	
+	private ImageObject backgroundUI = new ImageObject("/images/fallingblock/fallingblockui.png", 0, 0);
+	private ImageObject testBlock = new ImageObject("/images/fallingblock/block.png", 40, 16);
 	
 	public void run() 
 	{
-		
+		RenderableObject[] objectsToRender = {backgroundUI, testBlock};
+		mainGameCanvas.UpdateDisplay(objectsToRender, 0xffffff);
 	}
 	
 	//Checks which direction keys have been pressed. Uses UP, DOWN, LEFT, RIGHT and 3, 9, 4, 6 keys

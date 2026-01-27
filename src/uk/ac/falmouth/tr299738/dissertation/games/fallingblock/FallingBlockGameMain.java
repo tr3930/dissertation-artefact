@@ -108,18 +108,53 @@ public class FallingBlockGameMain implements Runnable
 		}
 		else
 		{
-			for (int i = 0; i < currentShape.length; i++)
-			{
-				gameGrid[currentShape[i].gridCellY + 1][currentShape[i].gridCellX] = gameGrid[currentShape[i].gridCellY][currentShape[i].gridCellX];
-				gameGrid[currentShape[i].gridCellY][currentShape[i].gridCellX] = null;
-				currentShape[i].MoveCell(currentShape[i].gridCellX, currentShape[i].gridCellY + 1);
-			}
+			MoveShape(0, -1);
 		}
 		
 	}
 	
-	private void MoveShapeHorizontal()
+	public void MoveShapeHorizontal(int cellChange)
 	{
+		boolean moveShape = true;
 		
+		for (int i = 0; i < currentShape.length; i ++)
+		{
+			if (currentShape[i].gridCellX + cellChange >= GridConfiguration.GRID_WIDTH_CELLS ||
+					currentShape[i].gridCellX + cellChange <= 0)
+			{
+				moveShape = false;
+				break;
+			}
+			else
+			{
+				if (gameGrid[currentShape[i].gridCellY][currentShape[i].gridCellX + cellChange] != null)
+				{
+					if (gameGrid[currentShape[i].gridCellY][currentShape[i].gridCellX + cellChange].GetShapeId() != currentShapeId)
+					{
+						moveShape = false;
+						break;
+					}
+				}
+			}
+		}
+		
+		if (moveShape)
+		{
+			MoveShape(cellChange, 0);
+		}
 	}
+	
+	public void MoveShape(int movementX, int movementY)
+	{
+		for (int i = 0; i < currentShape.length; i++)
+		{
+			gameGrid[currentShape[i].gridCellY + movementY][currentShape[i].gridCellX + movementX] = gameGrid[currentShape[i].gridCellY][currentShape[i].gridCellX];
+			gameGrid[currentShape[i].gridCellY][currentShape[i].gridCellX] = null;
+			currentShape[i].MoveCell(currentShape[i].gridCellX + movementX, currentShape[i].gridCellY + movementY);
+		}
+	}
+	
+	
+	
+	
 }

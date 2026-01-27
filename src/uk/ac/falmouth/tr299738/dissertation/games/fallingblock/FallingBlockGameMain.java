@@ -19,26 +19,27 @@ public class FallingBlockGameMain implements Runnable
 	//This represents the grid the game will be played on
 	//Each cell contains a number representing the piece it contains
 	//0 is empty, anything else represents a piece of a certain colour
-	int[][] gameGrid = {{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-			{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-			{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-			{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-			{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-			{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-			{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-			{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-			{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-			{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-			{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-			{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-			{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-			{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-			{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-			{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-			{0, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
+	BlockTile[][] gameGrid = {{null, null, null, null, null, null, null, null, null, null},
+			{null, null, null, null, null, null, null, null, null, null},
+			{null, null, null, null, null, null, null, null, null, null},
+			{null, null, null, null, null, null, null, null, null, null},
+			{null, null, null, null, null, null, null, null, null, null},
+			{null, null, null, null, null, null, null, null, null, null},
+			{null, null, null, null, null, null, null, null, null, null},
+			{null, null, null, null, null, null, null, null, null, null},
+			{null, null, null, null, null, null, null, null, null, null},
+			{null, null, null, null, null, null, null, null, null, null},
+			{null, null, null, null, null, null, null, null, null, null},
+			{null, null, null, null, null, null, null, null, null, null},
+			{null, null, null, null, null, null, null, null, null, null},
+			{null, null, null, null, null, null, null, null, null, null},
+			{null, null, null, null, null, null, null, null, null, null},
+			{null, null, null, null, null, null, null, null, null, null},
+			{null, null, null, null, null, null, null, null, null, null}};
 	
 	//Contains the coordinates in the game grid that the current shape occupies
-	int[][] currentShape;
+	BlockTile[] currentShape;
+	int currentShapeId;
 	
 	private ImageObject backgroundUI = new ImageObject("/images/fallingblock/fallingblockui.png", 0, 0);
 	private ImageObject testBlock = new ImageObject("/images/fallingblock/block.png", 40, 16);
@@ -83,26 +84,41 @@ public class FallingBlockGameMain implements Runnable
 		
 		for (int i = 0; i < currentShape.length; i++)
 		{
-			if (currentShape[i][1] + 1 < gameGrid.length) //Check if the shape has reached the bottom
+			if (currentShape[i].gridCellY + 1 < gameGrid.length) //Check if the shape has reached the bottom
 			{
-				if (gameGrid[currentShape[i][1] + 1][currentShape[i][0]] != 0) //Check of there is an obstacle
+				if (gameGrid[currentShape[i].gridCellY + 1][currentShape[i].gridCellX] != null) //Check of there is an obstacle
 				{
-					for (int j = 0; j < currentShape.length; j++)
+					if (gameGrid[currentShape[i].gridCellY + 1][currentShape[i].gridCellY].GetShapeId() != currentShapeId)
 					{
-						//if ()
+						landShape = true;
+						break;
 					}
-					landShape = true;
 				}
 			}
 			else
 			{
 				landShape = true;
+				break;
+			}
+		}
+		
+		if (landShape)
+		{
+			
+		}
+		else
+		{
+			for (int i = 0; i < currentShape.length; i++)
+			{
+				gameGrid[currentShape[i].gridCellY + 1][currentShape[i].gridCellX] = gameGrid[currentShape[i].gridCellY][currentShape[i].gridCellX];
+				gameGrid[currentShape[i].gridCellY][currentShape[i].gridCellX] = null;
+				currentShape[i].MoveCell(currentShape[i].gridCellX, currentShape[i].gridCellY + 1);
 			}
 		}
 		
 	}
 	
-	private void MoveShapeHorizontal(boolean moveRight)
+	private void MoveShapeHorizontal()
 	{
 		
 	}

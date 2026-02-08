@@ -2,6 +2,7 @@ package uk.ac.falmouth.tr299738.dissertation.games.fallingblock;
 
 import java.util.Vector;
 
+import uk.ac.falmouth.tr299738.dissertation.engine.canvas.CanvasRenderableArray;
 import uk.ac.falmouth.tr299738.dissertation.engine.canvas.MainGameCanvas;
 import uk.ac.falmouth.tr299738.dissertation.engine.input.Keycodes;
 import uk.ac.falmouth.tr299738.dissertation.engine.objects.*;
@@ -11,9 +12,13 @@ public class FallingBlockGameMain implements Runnable
 {
 	MainGameCanvas mainGameCanvas;
 	
+	private ImageObject backgroundUI = new ImageObject("/images/fallingblock/fallingblockui.png", 0, 0);
+	
 	public FallingBlockGameMain(MainGameCanvas canvas)
 	{
 		mainGameCanvas = canvas;
+		renderArray = new CanvasRenderableArray();
+		renderArray.AddItem(backgroundUI);
 	}
 	
 	//This represents the grid the game will be played on
@@ -41,13 +46,16 @@ public class FallingBlockGameMain implements Runnable
 	BlockTile[] currentShape;
 	int currentShapeId;
 	
-	private ImageObject backgroundUI = new ImageObject("/images/fallingblock/fallingblockui.png", 0, 0);
-	private ImageObject testBlock = new ImageObject("/images/fallingblock/block.png", 40, 16);
+	
+	private BlockTile testBlockTile = new BlockTile(1, "block.png", 0, 0);
+	private BlockTile testBlockTile2 = new BlockTile(1, "block.png", 0, 1);
+	
+	CanvasRenderableArray renderArray;
 	
 	public void run() 
 	{
-		RenderableObject[] objectsToRender = {backgroundUI, testBlock};
-		mainGameCanvas.UpdateDisplay(objectsToRender, 0xffffff);
+		RenderableObject[] test = {backgroundUI};
+		mainGameCanvas.UpdateDisplay(test, 0xffffff);
 	}
 	
 	//Checks which direction keys have been pressed. Uses UP, DOWN, LEFT, RIGHT and 3, 9, 4, 6 keys

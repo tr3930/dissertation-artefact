@@ -42,5 +42,10 @@ public class CanvasRenderableArray
 			}
 		}
 	}
+	
+	public RenderableObject[] GetArray()
+	{
+		return renderableObjects;
+	}
 
 }

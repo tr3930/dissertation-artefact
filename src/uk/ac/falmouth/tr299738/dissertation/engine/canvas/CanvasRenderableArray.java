@@ -21,9 +21,9 @@ public class CanvasRenderableArray
 		for (int i = 0; i < renderableObjects.length; i++)
 		{
 			newRenderableObjects[i] = renderableObjects[i];
-			newRenderableObjects[renderableObjects.length] = item;
-			renderableObjects = newRenderableObjects;
 		}
+		newRenderableObjects[renderableObjects.length] = item;
+		renderableObjects = newRenderableObjects;
 	}
 	
 	public void RemoveItem(RenderableObject item)

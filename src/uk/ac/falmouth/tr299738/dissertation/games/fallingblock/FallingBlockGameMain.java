@@ -54,8 +54,8 @@ public class FallingBlockGameMain implements Runnable
 	
 	public void run() 
 	{
-		RenderableObject[] test = {backgroundUI};
-		mainGameCanvas.UpdateDisplay(test, 0xffffff);
+		//RenderableObject[] test = {backgroundUI};
+		mainGameCanvas.UpdateDisplay(renderArray.GetArray(), 0xffffff);
 	}
 	
 	//Checks which direction keys have been pressed. Uses UP, DOWN, LEFT, RIGHT and 3, 9, 4, 6 keys

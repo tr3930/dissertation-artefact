@@ -18,6 +18,7 @@ public class SpriteObject extends RenderableObject
 		{
 			spriteImage = Image.createImage(imagePath);
 			sprite = new Sprite(spriteImage);
+			sprite.setRefPixelPosition(startingX, startingY);
 		}
 		catch (IOException exception)
 		{

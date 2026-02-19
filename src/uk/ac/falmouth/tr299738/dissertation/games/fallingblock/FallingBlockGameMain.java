@@ -19,6 +19,7 @@ public class FallingBlockGameMain implements Runnable
 		mainGameCanvas = canvas;
 		renderArray = new CanvasRenderableArray();
 		renderArray.AddItem(backgroundUI);
+		renderArray.AddItem(testBlockTile.GetSpriteObject());
 	}
 	
 	//This represents the grid the game will be played on

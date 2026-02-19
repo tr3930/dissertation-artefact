@@ -21,7 +21,7 @@ public class SpriteObject extends RenderableObject
 		}
 		catch (IOException exception)
 		{
-			
+			System.out.println("Could not find image: " + imagePath);
 		}
 	}
 	

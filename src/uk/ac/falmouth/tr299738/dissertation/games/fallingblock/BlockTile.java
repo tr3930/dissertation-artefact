@@ -13,7 +13,7 @@ public class BlockTile
 	
 	public BlockTile(int newShapeId, String tileImageName, int startingX, int startingY)
 	{
-		spriteObject = new SpriteObject("images/fallingblock/blocks/" + tileImageName, 
+		spriteObject = new SpriteObject("/images/fallingblock/blocks/" + tileImageName, 
 				GridConfiguration.GRID_START_X + startingX * GridConfiguration.TILE_WIDTH_PIXELS, 
 				GridConfiguration.GRID_START_Y + startingY * GridConfiguration.TILE_HEIGHT_PIXELS);
 		shapeId = newShapeId;

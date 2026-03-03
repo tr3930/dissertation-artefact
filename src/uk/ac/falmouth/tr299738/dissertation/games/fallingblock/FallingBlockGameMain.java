@@ -39,13 +39,14 @@ public class FallingBlockGameMain implements Runnable
 	CanvasRenderableArray renderArray;
 	
 	long timeOfLastMoveDown;
+	long timeOfLastMoveHorizontal;
 	
 	Random random;
 	
 	boolean isGameRunning = true;
 	
 	private final int STANDARD_DESCEND_INTERVAL = 1000;
-	private final int KEYPRESS_DESCEND_INTERVAL = 50;
+	private final int KEYPRESS_MOVE_INTERVAL = 50;
 	
 	public void run() 
 	{
@@ -53,9 +54,17 @@ public class FallingBlockGameMain implements Runnable
 		while (isGameRunning)
 		{
 			int[] directionInput = CheckDirectionalInput();
-			//Move shape down
+			
+			if (System.currentTimeMillis() > timeOfLastMoveHorizontal + KEYPRESS_MOVE_INTERVAL
+					&& directionInput[1] != 0)
+			{
+				MoveShapeHorizontal(directionInput[1]);
+				timeOfLastMoveHorizontal = System.currentTimeMillis();
+			}
+			
+			//Move shape down if the time since the last descent has passed a set interval
 			if (System.currentTimeMillis() > timeOfLastMoveDown + STANDARD_DESCEND_INTERVAL 
-					|| (System.currentTimeMillis() > timeOfLastMoveDown + KEYPRESS_DESCEND_INTERVAL 
+					|| (System.currentTimeMillis() > timeOfLastMoveDown + KEYPRESS_MOVE_INTERVAL 
 							&& directionInput[0] < 0))
 			{
 				timeOfLastMoveDown = System.currentTimeMillis();
@@ -210,6 +219,7 @@ public class FallingBlockGameMain implements Runnable
 		{
 			currentShape = shapeToAdd;
 			timeOfLastMoveDown = System.currentTimeMillis();
+			timeOfLastMoveHorizontal = System.currentTimeMillis();
 		}
 	}
 	

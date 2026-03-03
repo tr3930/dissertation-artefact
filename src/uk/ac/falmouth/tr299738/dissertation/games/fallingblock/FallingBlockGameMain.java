@@ -44,12 +44,19 @@ public class FallingBlockGameMain implements Runnable
 	
 	boolean isGameRunning = true;
 	
+	private final int STANDARD_DESCEND_INTERVAL = 1000;
+	private final int KEYPRESS_DESCEND_INTERVAL = 50;
+	
 	public void run() 
 	{
 		
 		while (isGameRunning)
 		{
-			if (System.currentTimeMillis() > timeOfLastMoveDown + 1000)
+			int[] directionInput = CheckDirectionalInput();
+			//Move shape down
+			if (System.currentTimeMillis() > timeOfLastMoveDown + STANDARD_DESCEND_INTERVAL 
+					|| (System.currentTimeMillis() > timeOfLastMoveDown + KEYPRESS_DESCEND_INTERVAL 
+							&& directionInput[0] < 0))
 			{
 				timeOfLastMoveDown = System.currentTimeMillis();
 				DescendShape();

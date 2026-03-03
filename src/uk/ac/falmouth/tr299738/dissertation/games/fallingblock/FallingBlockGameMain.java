@@ -1,6 +1,7 @@
 package uk.ac.falmouth.tr299738.dissertation.games.fallingblock;
 
 import java.util.Vector;
+import java.util.Random;
 
 import uk.ac.falmouth.tr299738.dissertation.engine.canvas.CanvasRenderableArray;
 import uk.ac.falmouth.tr299738.dissertation.engine.canvas.MainGameCanvas;
@@ -19,12 +20,10 @@ public class FallingBlockGameMain implements Runnable
 		mainGameCanvas = canvas;
 		renderArray = new CanvasRenderableArray();
 		renderArray.AddItem(backgroundUI);
-		currentShape = CreateShape();
-		for (int i = 0; i < currentShape.length; i++)
-		{
-			renderArray.AddItem(currentShape[i].GetSpriteObject());
-		}
+		random = new Random();
 	}
+	
+	String[] blockSpriteImages = {"block.png", "block_2.png", "block_3.png", "block_4.png", "block_5.png"};
 	
 	//This represents the grid the game will be played on
 	//Each cell contains a number representing the piece it contains
@@ -56,6 +55,8 @@ public class FallingBlockGameMain implements Runnable
 	CanvasRenderableArray renderArray;
 	
 	long timeOfLastMoveDown;
+	
+	Random random;
 	
 	public void run() 
 	{
@@ -184,9 +185,10 @@ public class FallingBlockGameMain implements Runnable
 	public BlockTile[] CreateShape()
 	{
 		BlockTile[] shape = new BlockTile[4];
+		String blockSpriteImage = blockSpriteImages[random.nextInt(blockSpriteImages.length)];
 		for (int i = 0; i < 4; i++)
 		{
-			shape[i] = new BlockTile(currentShapeId + 1, "block.png", i, 0);
+			shape[i] = new BlockTile(currentShapeId + 1, blockSpriteImage, i, 0);
 		}
 		return shape;
 	}

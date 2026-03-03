@@ -150,7 +150,7 @@ public class FallingBlockGameMain implements Runnable
 		for (int i = 0; i < currentShape.length; i ++)
 		{
 			if (currentShape[i].gridCellX + cellChange >= GridConfiguration.GRID_WIDTH_CELLS ||
-					currentShape[i].gridCellX + cellChange <= 0)
+					currentShape[i].gridCellX + cellChange < 0)
 			{
 				moveShape = false;
 				break;

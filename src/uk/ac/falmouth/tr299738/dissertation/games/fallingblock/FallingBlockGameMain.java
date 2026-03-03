@@ -58,9 +58,11 @@ public class FallingBlockGameMain implements Runnable
 	
 	Random random;
 	
+	boolean isGameRunning = true;
+	
 	public void run() 
 	{
-		boolean isGameRunning = true;
+		
 		while (isGameRunning)
 		{
 			if (System.currentTimeMillis() > timeOfLastMoveDown + 1000)
@@ -69,7 +71,7 @@ public class FallingBlockGameMain implements Runnable
 				DescendShape();
 				if (currentShape.length == 0)
 				{
-					currentShape = CreateShape();
+					AddNewShapeToGrid(CreateShape());
 					for (int i = 0; i < currentShape.length; i++)
 					{
 						renderArray.AddItem(currentShape[i].GetSpriteObject());
@@ -118,7 +120,7 @@ public class FallingBlockGameMain implements Runnable
 			{
 				if (gameGrid[currentShape[i].gridCellY + 1][currentShape[i].gridCellX] != null) //Check of there is an obstacle
 				{
-					if (gameGrid[currentShape[i].gridCellY + 1][currentShape[i].gridCellY].GetShapeId() != currentShapeId)
+					if (gameGrid[currentShape[i].gridCellY + 1][currentShape[i].gridCellX].GetShapeId() != currentShapeId)
 					{
 						landShape = true;
 					}
@@ -208,8 +210,16 @@ public class FallingBlockGameMain implements Runnable
 				gameGrid[shapeToAdd[i].gridCellY][shapeToAdd[i].gridCellX] = shapeToAdd[i];
 			}
 		}
-		currentShape = shapeToAdd;
-		timeOfLastMoveDown = System.currentTimeMillis();
+		
+		if (failGame)
+		{
+			isGameRunning = false;
+		}
+		else
+		{
+			currentShape = shapeToAdd;
+			timeOfLastMoveDown = System.currentTimeMillis();
+		}
 	}
 	
 	private void LandShape()

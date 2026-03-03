@@ -19,8 +19,11 @@ public class FallingBlockGameMain implements Runnable
 		mainGameCanvas = canvas;
 		renderArray = new CanvasRenderableArray();
 		renderArray.AddItem(backgroundUI);
-		renderArray.AddItem(testBlockTile.GetSpriteObject());
-		renderArray.AddItem(testBlockTile2.GetSpriteObject());
+		currentShape = CreateShape();
+		for (int i = 0; i < currentShape.length; i++)
+		{
+			renderArray.AddItem(currentShape[i].GetSpriteObject());
+		}
 	}
 	
 	//This represents the grid the game will be played on
@@ -48,16 +51,20 @@ public class FallingBlockGameMain implements Runnable
 	BlockTile[] currentShape;
 	int currentShapeId;
 	
-	
-	private BlockTile testBlockTile = new BlockTile(1, "block.png", 0, 0);
-	private BlockTile testBlockTile2 = new BlockTile(1, "block.png", 0, 1);
+	BlockTile[] activeBlockTiles;
 	
 	CanvasRenderableArray renderArray;
 	
+	long timeOfLastMoveDown;
+	
 	public void run() 
 	{
-		//RenderableObject[] test = {backgroundUI};
 		mainGameCanvas.UpdateDisplay(renderArray.GetArray(), 0xffffff);
+		if (System.currentTimeMillis() > timeOfLastMoveDown + 1000)
+		{
+			//timeOfLastMoveDown = System.currentTimeMillis();
+			//DescendShape();
+		}
 	}
 	
 	//Checks which direction keys have been pressed. Uses UP, DOWN, LEFT, RIGHT and 3, 9, 4, 6 keys
@@ -164,7 +171,38 @@ public class FallingBlockGameMain implements Runnable
 		}
 	}
 	
+	public BlockTile[] CreateShape()
+	{
+		BlockTile[] shape = new BlockTile[4];
+		for (int i = 0; i < 4; i++)
+		{
+			shape[i] = new BlockTile(currentShapeId + 1, "block.png", i, 0);
+		}
+		return shape;
+	}
 	
+	private void AddNewShapeToGrid(BlockTile[] shapeToAdd)
+	{
+		currentShapeId++;
+		boolean failGame = false;
+		for (int i = 0; i < shapeToAdd.length; i++)
+		{
+			if (gameGrid[shapeToAdd[i].gridCellY][shapeToAdd[i].gridCellX] != null)
+			{
+				failGame = true;
+			}
+			else
+			{
+				gameGrid[shapeToAdd[i].gridCellY][shapeToAdd[i].gridCellX] = shapeToAdd[i];
+			}
+		}
+		currentShape = shapeToAdd;
+		timeOfLastMoveDown = System.currentTimeMillis();
+	}
 	
+	private void LandShape()
+	{
+		currentShape = null;
+	}
 	
 }

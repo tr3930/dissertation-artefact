@@ -48,7 +48,7 @@ public class FallingBlockGameMain implements Runnable
 			{null, null, null, null, null, null, null, null, null, null}};
 	
 	//Contains the coordinates in the game grid that the current shape occupies
-	BlockTile[] currentShape;
+	BlockTile[] currentShape = new BlockTile[0];
 	int currentShapeId;
 	
 	BlockTile[] activeBlockTiles;
@@ -66,6 +66,14 @@ public class FallingBlockGameMain implements Runnable
 			{
 				timeOfLastMoveDown = System.currentTimeMillis();
 				DescendShape();
+				if (currentShape.length == 0)
+				{
+					currentShape = CreateShape();
+					for (int i = 0; i < currentShape.length; i++)
+					{
+						renderArray.AddItem(currentShape[i].GetSpriteObject());
+					}
+				}
 			}
 			mainGameCanvas.UpdateDisplay(renderArray.GetArray(), 0xffffff);
 		}
@@ -112,20 +120,18 @@ public class FallingBlockGameMain implements Runnable
 					if (gameGrid[currentShape[i].gridCellY + 1][currentShape[i].gridCellY].GetShapeId() != currentShapeId)
 					{
 						landShape = true;
-						break;
 					}
 				}
 			}
 			else
 			{
 				landShape = true;
-				break;
 			}
 		}
 		
 		if (landShape)
 		{
-			
+			LandShape();
 		}
 		else
 		{
@@ -206,7 +212,7 @@ public class FallingBlockGameMain implements Runnable
 	
 	private void LandShape()
 	{
-		currentShape = null;
+		currentShape = new BlockTile[0];
 	}
 	
 }

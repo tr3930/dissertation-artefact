@@ -59,11 +59,15 @@ public class FallingBlockGameMain implements Runnable
 	
 	public void run() 
 	{
-		mainGameCanvas.UpdateDisplay(renderArray.GetArray(), 0xffffff);
-		if (System.currentTimeMillis() > timeOfLastMoveDown + 1000)
+		boolean isGameRunning = true;
+		while (isGameRunning)
 		{
-			//timeOfLastMoveDown = System.currentTimeMillis();
-			//DescendShape();
+			if (System.currentTimeMillis() > timeOfLastMoveDown + 1000)
+			{
+				timeOfLastMoveDown = System.currentTimeMillis();
+				DescendShape();
+			}
+			mainGameCanvas.UpdateDisplay(renderArray.GetArray(), 0xffffff);
 		}
 	}
 	
@@ -125,7 +129,7 @@ public class FallingBlockGameMain implements Runnable
 		}
 		else
 		{
-			MoveShape(0, -1);
+			MoveShape(0, 1);
 		}
 		
 	}

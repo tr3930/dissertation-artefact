@@ -17,6 +17,8 @@ public class BlockTile
 				GridConfiguration.GRID_START_X + startingX * GridConfiguration.TILE_WIDTH_PIXELS, 
 				GridConfiguration.GRID_START_Y + startingY * GridConfiguration.TILE_HEIGHT_PIXELS);
 		shapeId = newShapeId;
+		gridCellX = startingX;
+		gridCellY = startingY;
 	}
 	
 	public int GetShapeId()

@@ -28,23 +28,7 @@ public class FallingBlockGameMain implements Runnable
 	//This represents the grid the game will be played on
 	//Each cell contains a number representing the piece it contains
 	//0 is empty, anything else represents a piece of a certain colour
-	BlockTile[][] gameGrid = {{null, null, null, null, null, null, null, null, null, null},
-			{null, null, null, null, null, null, null, null, null, null},
-			{null, null, null, null, null, null, null, null, null, null},
-			{null, null, null, null, null, null, null, null, null, null},
-			{null, null, null, null, null, null, null, null, null, null},
-			{null, null, null, null, null, null, null, null, null, null},
-			{null, null, null, null, null, null, null, null, null, null},
-			{null, null, null, null, null, null, null, null, null, null},
-			{null, null, null, null, null, null, null, null, null, null},
-			{null, null, null, null, null, null, null, null, null, null},
-			{null, null, null, null, null, null, null, null, null, null},
-			{null, null, null, null, null, null, null, null, null, null},
-			{null, null, null, null, null, null, null, null, null, null},
-			{null, null, null, null, null, null, null, null, null, null},
-			{null, null, null, null, null, null, null, null, null, null},
-			{null, null, null, null, null, null, null, null, null, null},
-			{null, null, null, null, null, null, null, null, null, null}};
+	BlockTile[][] gameGrid = new BlockTile[GridConfiguration.GRID_HEIGHT_CELLS][GridConfiguration.GRID_WIDTH_CELLS];
 	
 	//Contains the coordinates in the game grid that the current shape occupies
 	BlockTile[] currentShape = new BlockTile[0];

@@ -64,6 +64,8 @@ public class FallingBlockGameMain implements Runnable
 	long timeOfLastMoveDown;
 	long timeOfLastMoveHorizontal;
 	
+	long startingTime = System.currentTimeMillis() / 1000;
+	
 	Random random;
 	
 	boolean isGameRunning = true;
@@ -77,6 +79,7 @@ public class FallingBlockGameMain implements Runnable
 		while (isGameRunning)
 		{
 			int[] directionInput = CheckDirectionalInput();
+			timeText.UpdateText(String.valueOf((System.currentTimeMillis() / 1000) - startingTime));
 			
 			if (System.currentTimeMillis() > timeOfLastMoveHorizontal + KEYPRESS_MOVE_INTERVAL
 					&& directionInput[1] != 0)

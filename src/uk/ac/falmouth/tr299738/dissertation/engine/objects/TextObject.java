@@ -54,7 +54,7 @@ public class TextObject extends RenderableObject
 		return font.getHeight();
 	}
 	
-	public void UpdateText(string newText)
+	public void UpdateText(String newText)
 	{
 		text = newText;
 	}

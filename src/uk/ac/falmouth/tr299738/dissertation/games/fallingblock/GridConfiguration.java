@@ -5,8 +5,8 @@ public class GridConfiguration
 	public static final int GRID_WIDTH_CELLS = 10;
 	public static final int GRID_HEIGHT_CELLS = 16;
 	
-	public static final int GRID_START_X = 40;
-	public static final int GRID_START_Y = 16;
+	public static final int GRID_START_X = 3;
+	public static final int GRID_START_Y = 3;
 	
 	public static final int TILE_WIDTH_PIXELS = 16;
 	public static final int TILE_HEIGHT_PIXELS = 16;

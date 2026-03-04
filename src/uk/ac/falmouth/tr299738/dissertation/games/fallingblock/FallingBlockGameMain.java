@@ -25,6 +25,14 @@ public class FallingBlockGameMain implements Runnable
 	
 	String[] blockSpriteImages = {"block.png", "block_2.png", "block_3.png", "block_4.png", "block_5.png"};
 	
+	//Starting grid co-ordinates for each shape type. This game uses the standard tetris shapes
+	int[][][] shapeStartingConfigurations = {{{0,4},{0,5},{1,4},{1,5}}, //Square
+			{{0,3},{0,4},{0,5},{0,6}}, //Line
+			{{1,3},{1,4},{1,5},{0,5}}, //L-Shape
+			{{0,3},{1,3},{1,4},{1,5}}, //Backwards L-Shape
+			{{1,3},{1,4},{1,5},{1,4}}, //T-Shape
+			{{0,3},{0,4},{1,4},{1,5}}}; //S-Shape
+	
 	//This represents the grid the game will be played on
 	//Each cell contains a number representing the piece it contains
 	//0 is empty, anything else represents a piece of a certain colour
@@ -33,8 +41,6 @@ public class FallingBlockGameMain implements Runnable
 	//Contains the coordinates in the game grid that the current shape occupies
 	BlockTile[] currentShape = new BlockTile[0];
 	int currentShapeId;
-	
-	BlockTile[] activeBlockTiles;
 	
 	CanvasRenderableArray renderArray;
 	
@@ -187,10 +193,11 @@ public class FallingBlockGameMain implements Runnable
 	public BlockTile[] CreateShape()
 	{
 		BlockTile[] shape = new BlockTile[4];
+		int[][] shapeConfiguration = shapeStartingConfigurations[random.nextInt(shapeStartingConfigurations.length)];
 		String blockSpriteImage = blockSpriteImages[random.nextInt(blockSpriteImages.length)];
 		for (int i = 0; i < 4; i++)
 		{
-			shape[i] = new BlockTile(currentShapeId + 1, blockSpriteImage, i, 0);
+			shape[i] = new BlockTile(currentShapeId + 1, blockSpriteImage, shapeConfiguration[i][1], shapeConfiguration[i][0]);
 		}
 		return shape;
 	}

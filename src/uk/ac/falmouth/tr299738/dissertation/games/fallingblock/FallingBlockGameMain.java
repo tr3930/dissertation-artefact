@@ -184,8 +184,11 @@ public class FallingBlockGameMain implements Runnable
 	{
 		for (int i = 0; i < currentShape.length; i++)
 		{
-			gameGrid[currentShape[i].gridCellY + movementY][currentShape[i].gridCellX + movementX] = currentShape[i];
 			gameGrid[currentShape[i].gridCellY][currentShape[i].gridCellX] = null;
+		}
+		for (int i = 0; i < currentShape.length; i++)
+		{
+			gameGrid[currentShape[i].gridCellY + movementY][currentShape[i].gridCellX + movementX] = currentShape[i];
 			currentShape[i].MoveCell(currentShape[i].gridCellX + movementX, currentShape[i].gridCellY + movementY);
 		}
 	}

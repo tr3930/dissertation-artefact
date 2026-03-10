@@ -8,6 +8,7 @@ import uk.ac.falmouth.tr299738.dissertation.engine.canvas.*;
 import uk.ac.falmouth.tr299738.dissertation.games.fallingblock.FallingBlockGameMain;
 import uk.ac.falmouth.tr299738.dissertation.games.slidepuzzle.SlidePuzzleGameMain;
 import uk.ac.falmouth.tr299738.dissertation.games.test.TestGame;
+import uk.ac.falmouth.tr299738.dissertation.mainmenu.MainMenu;
 
 public class Main extends MIDlet
 {
@@ -25,12 +26,8 @@ public class Main extends MIDlet
 		displayCanvas = new MainGameCanvas(false);
 		Display display = Display.getDisplay(this);
 		display.setCurrent(displayCanvas);
-		
-		//FallingBlockGameMain fallingBlockGame = new FallingBlockGameMain(displayCanvas);
-		//fallingBlockGame.run();
-		
-		SlidePuzzleGameMain slidePuzzleGame = new SlidePuzzleGameMain(displayCanvas);
-		slidePuzzleGame.run();
+		MainMenu mainMenu = new MainMenu(displayCanvas);
+		mainMenu.run();
 	}
 	
 }

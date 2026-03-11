@@ -12,13 +12,13 @@ public class SlidePuzzleGameMain implements Runnable
 	
 	PuzzleTile puzzleTile = new PuzzleTile("starfish", 1);
 	
+	PuzzleTile[][] tileGrid = new PuzzleTile[4][4];
+	
 	public SlidePuzzleGameMain(MainGameCanvas canvas)
 	{
 		renderArray = new CanvasRenderableArray();
 		renderArray.AddItem(new ImageObject("/images/tilepuzzle/bg.png", 0, 0));
-		renderArray.AddItem(puzzleTile.GetImageObject());
-		renderArray.AddItem(puzzleTile.GetBorderObject());
-		
+		SetupTileGrid("seagull");
 		mainGameCanvas = canvas;
 	}
 	
@@ -27,6 +27,19 @@ public class SlidePuzzleGameMain implements Runnable
 		while (isRunning)
 		{
 			mainGameCanvas.UpdateDisplay(renderArray.GetArray(), 0x000000);
+		}
+	}
+	
+	public void SetupTileGrid(String puzzleName)
+	{
+		for (int y = 0; y < tileGrid.length; y++)
+		{
+			for (int x = 0; x < tileGrid[y].length; x++)
+			{
+				tileGrid[y][x] = new PuzzleTile(puzzleName, y*4 + x);
+				renderArray.AddItem(tileGrid[y][x].GetImageObject());
+				renderArray.AddItem(tileGrid[y][x].GetBorderObject());
+			}
 		}
 	}
 }

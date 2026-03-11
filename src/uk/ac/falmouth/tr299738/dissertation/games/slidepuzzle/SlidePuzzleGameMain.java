@@ -17,7 +17,7 @@ public class SlidePuzzleGameMain implements Runnable
 		renderArray = new CanvasRenderableArray();
 		renderArray.AddItem(new ImageObject("/images/tilepuzzle/bg.png", 0, 0));
 		renderArray.AddItem(puzzleTile.GetImageObject());
-		
+		renderArray.AddItem(puzzleTile.GetBorderObject());
 		
 		mainGameCanvas = canvas;
 	}

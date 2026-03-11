@@ -7,10 +7,10 @@ public class PuzzleTile
 	private ImageObject imageObject;
 	private ImageObject borderObject;
 	
-	public PuzzleTile(String imageBase, int tileNumber)
+	public PuzzleTile(String imageBase, int tileNumber, int startingX, int startingY)
 	{
-		imageObject = new ImageObject("/images/tilepuzzle/puzzles/" + imageBase + "/" + String.valueOf(tileNumber) + ".jpg", 0, 0);
-		borderObject = new ImageObject("/images/tilepuzzle/puzzleborder/" + String.valueOf(tileNumber) + ".png", 0, 0);
+		imageObject = new ImageObject("/images/tilepuzzle/puzzles/" + imageBase + "/" + String.valueOf(tileNumber) + ".jpg", startingX, startingY);
+		borderObject = new ImageObject("/images/tilepuzzle/puzzleborder/" + String.valueOf(tileNumber) + ".png", startingX, startingY);
 	}
 	
 	public ImageObject GetImageObject()

@@ -4,6 +4,8 @@ import uk.ac.falmouth.tr299738.dissertation.engine.objects.ImageObject;
 
 public class PuzzleTile 
 {
+	private int number;
+	
 	private ImageObject imageObject;
 	private ImageObject borderObject;
 	
@@ -20,6 +22,7 @@ public class PuzzleTile
 				GridConfiguration.CalcualateYPositionForGridCell(startingY));
 		gridX = startingX;
 		gridY = startingY;
+		number = tileNumber;
 	}
 	
 	public ImageObject GetImageObject()
@@ -51,5 +54,10 @@ public class PuzzleTile
 	public int GetGridY()
 	{
 		return gridY;
+	}
+	
+	public int GetTileNumber()
+	{
+		return number;
 	}
 }

@@ -34,11 +34,13 @@ public class SlidePuzzleGameMain implements Runnable
 	String deselectedImage = "/images/tilepuzzle/select/select1.png";
 	String selectedImage = "/images/tilepuzzle/select/select2.png";
 	
+	String[] images = {"starfish", "lake", "seagull"};
+	
 	public SlidePuzzleGameMain(MainGameCanvas canvas)
 	{
 		renderArray = new CanvasRenderableArray();
 		renderArray.AddItem(new ImageObject("/images/tilepuzzle/bg.png", 0, 0));
-		SetupTileGrid("lake");
+		SetupTileGrid(images[random.nextInt(images.length)]);
 		selectorObject = new ImageObject("/images/tilepuzzle/select/select1.png", CalculateTilePosition(0), CalculateTilePosition(0));
 		renderArray.AddItem(selectorObject);
 		mainGameCanvas = canvas;
@@ -172,12 +174,41 @@ public class SlidePuzzleGameMain implements Runnable
 		}
 		else
 		{
-			tileGrid[selectorY][selectorX].MoveTile(selectedTile.GetGridX(), selectedTile.GetGridY());
-			tileGrid[selectedTile.GetGridY()][selectedTile.GetGridX()] = tileGrid[selectorY][selectorX];
-			selectedTile.MoveTile(selectorX, selectorY);
-			tileGrid[selectorY][selectorX] = selectedTile;
+			SwapTiles();
+			if (CheckForCompletion())
+			{
+				isRunning = false;
+				renderArray.RemoveItem(selectorObject);
+				mainGameCanvas.UpdateDisplay(renderArray.GetArray(), 0x000000);
+			}
 			selectorObject.ReplaceImage(deselectedImage);
-			selectedTile = null;
 		}
+	}
+	
+	private void SwapTiles()
+	{
+		tileGrid[selectorY][selectorX].MoveTile(selectedTile.GetGridX(), selectedTile.GetGridY());
+		tileGrid[selectedTile.GetGridY()][selectedTile.GetGridX()] = tileGrid[selectorY][selectorX];
+		selectedTile.MoveTile(selectorX, selectorY);
+		tileGrid[selectorY][selectorX] = selectedTile;
+		selectedTile = null;
+	}
+	
+	private boolean CheckForCompletion()
+	{
+		int currentIndex = 0;
+		boolean isComplete = true;
+		for (int y = 0; y < GridConfiguration.GRID_HEIGHT_CELLS; y++)
+		{
+			for(int x = 0; x < GridConfiguration.GRID_WIDTH_CELLS; x++)
+			{
+				if (tileGrid[y][x].GetTileNumber() != currentIndex)
+				{
+					isComplete = false;
+				}
+				currentIndex++;
+			}
+		}
+		return isComplete;
 	}
 }

@@ -13,7 +13,7 @@ public class SlidePuzzleGameMain implements Runnable
 	CanvasRenderableArray renderArray;
 	MainGameCanvas mainGameCanvas;
 	
-	PuzzleTile[][] tileGrid = new PuzzleTile[4][4];
+	PuzzleTile[][] tileGrid = new PuzzleTile[GridConfiguration.GRID_HEIGHT_CELLS][GridConfiguration.GRID_WIDTH_CELLS];
 	
 	Random random = new Random();
 	
@@ -30,6 +30,9 @@ public class SlidePuzzleGameMain implements Runnable
 	long timeOfLastSelectorMove = 0;
 	boolean wasMovementInputProvidedLastFrame = false;
 	boolean wasSelectInputProvidedLastFrame = false;
+	
+	String deselectedImage = "/images/tilepuzzle/select/select1.png";
+	String selectedImage = "/images/tilepuzzle/select/select2.png";
 	
 	public SlidePuzzleGameMain(MainGameCanvas canvas)
 	{
@@ -64,8 +67,9 @@ public class SlidePuzzleGameMain implements Runnable
 			{
 				if (!wasSelectInputProvidedLastFrame)
 				{
-					
+					ActivateSelector();
 				}
+				wasSelectInputProvidedLastFrame = true;
 			}
 			else
 			{
@@ -109,7 +113,7 @@ public class SlidePuzzleGameMain implements Runnable
 	public void SetupTileGrid(String puzzleName)
 	{
 		int[] tileNumbers = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1};
-		for (int y = 0; y < tileGrid.length; y++)
+		for (int y = 0; y < GridConfiguration.GRID_HEIGHT_CELLS; y++)
 		{
 			for (int x = 0; x < tileGrid[y].length; x++)
 			{
@@ -117,17 +121,17 @@ public class SlidePuzzleGameMain implements Runnable
 				while (!individualTileNumber)
 				{
 					individualTileNumber = true;
-					tileNumbers[y * tileGrid.length + x] = random.nextInt(tileGrid.length * tileGrid[0].length);
-					for (int i = 0; i < y * tileGrid.length + x; i++)
+					tileNumbers[y * GridConfiguration.GRID_HEIGHT_CELLS + x] = random.nextInt(GridConfiguration.GRID_HEIGHT_CELLS * GridConfiguration.GRID_WIDTH_CELLS);
+					for (int i = 0; i < y * GridConfiguration.GRID_HEIGHT_CELLS + x; i++)
 					{
-						if (tileNumbers[i] == tileNumbers[y * tileGrid.length + x])
+						if (tileNumbers[i] == tileNumbers[y * GridConfiguration.GRID_HEIGHT_CELLS + x])
 						{
 							individualTileNumber = false;
 						}
 					}
 				}
 				
-				tileGrid[y][x] = new PuzzleTile(puzzleName, tileNumbers[y * tileGrid.length + x], CalculateTilePosition(x), CalculateTilePosition(y));
+				tileGrid[y][x] = new PuzzleTile(puzzleName, tileNumbers[y * GridConfiguration.GRID_HEIGHT_CELLS + x], x, y);
 				renderArray.AddItem(tileGrid[y][x].GetImageObject());
 				renderArray.AddItem(tileGrid[y][x].GetBorderObject());
 			}
@@ -137,9 +141,9 @@ public class SlidePuzzleGameMain implements Runnable
 	public void MoveSelector(int[] input)
 	{
 		selectorX += input[1];
-		if (selectorX >= tileGrid[0].length)
+		if (selectorX >= GridConfiguration.GRID_WIDTH_CELLS)
 		{
-			selectorX = tileGrid[0].length - 1;
+			selectorX = GridConfiguration.GRID_WIDTH_CELLS - 1;
 		}
 		else if (selectorX < 0)
 		{
@@ -147,9 +151,9 @@ public class SlidePuzzleGameMain implements Runnable
 		}
 		
 		selectorY -= input[0];
-		if (selectorY >= tileGrid.length)
+		if (selectorY >= GridConfiguration.GRID_HEIGHT_CELLS)
 		{
-			selectorY = tileGrid.length - 1;
+			selectorY = GridConfiguration.GRID_HEIGHT_CELLS - 1;
 		}
 		else if (selectorY < 0)
 		{
@@ -159,5 +163,21 @@ public class SlidePuzzleGameMain implements Runnable
 		selectorObject.MoveObject(CalculateTilePosition(selectorX), CalculateTilePosition(selectorY));
 	}
 	
-	
+	private void ActivateSelector()
+	{
+		if (selectedTile == null)
+		{
+			selectedTile = tileGrid[selectorY][selectorX];
+			selectorObject.ReplaceImage(selectedImage);
+		}
+		else
+		{
+			tileGrid[selectorY][selectorX].MoveTile(selectedTile.GetGridX(), selectedTile.GetGridY());
+			tileGrid[selectedTile.GetGridY()][selectedTile.GetGridX()] = tileGrid[selectorY][selectorX];
+			selectedTile.MoveTile(selectorX, selectorY);
+			tileGrid[selectorY][selectorX] = selectedTile;
+			selectorObject.ReplaceImage(deselectedImage);
+			selectedTile = null;
+		}
+	}
 }

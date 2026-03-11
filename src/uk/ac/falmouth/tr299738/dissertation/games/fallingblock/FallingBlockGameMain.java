@@ -261,6 +261,59 @@ public class FallingBlockGameMain implements Runnable
 	private void LandShape()
 	{
 		currentShape = new BlockTile[0];
+		ClearCompletedLines();
 	}
 	
+	private void ClearCompletedLines()
+	{
+		boolean gridRequiresMoving = false;
+		int[] lineMovementAmount = new int[GridConfiguration.GRID_HEIGHT_CELLS];
+		
+		for (int y = 0; y < GridConfiguration.GRID_HEIGHT_CELLS; y++)
+		{
+			boolean completedLine = true;
+			for (int x = 0; x < GridConfiguration.GRID_WIDTH_CELLS; x++)
+			{
+				if (gameGrid[y][x] == null)
+				{
+					completedLine = false;
+				}
+			}
+			if (completedLine)
+			{
+				gridRequiresMoving = true;
+				for (int i = 0; i < y; i++)
+				{
+					lineMovementAmount[i]++;
+				}
+				for (int x = 0; x < GridConfiguration.GRID_WIDTH_CELLS; x++)
+				{
+					renderArray.RemoveItem(gameGrid[y][x].GetSpriteObject());
+				}
+				gameGrid[y] = new BlockTile[GridConfiguration.GRID_WIDTH_CELLS];
+			}
+		}
+		
+		if (gridRequiresMoving)
+		{
+			for (int i = 0; i < GridConfiguration.GRID_HEIGHT_CELLS; i++)
+			{
+				int gridIndex = GridConfiguration.GRID_HEIGHT_CELLS - i - 1;
+				if (lineMovementAmount[gridIndex] != 0)
+				{
+					gameGrid[gridIndex + lineMovementAmount[gridIndex]] = gameGrid[gridIndex];
+					gameGrid[gridIndex] = new BlockTile[GridConfiguration.GRID_WIDTH_CELLS];
+					
+					for (int x = 0; x < GridConfiguration.GRID_WIDTH_CELLS; x++)
+					{
+						if (gameGrid[gridIndex + lineMovementAmount[gridIndex]][x] != null)
+						{
+							gameGrid[gridIndex + lineMovementAmount[gridIndex]][x].MoveCell(x, gridIndex + lineMovementAmount[gridIndex]);
+						}
+					}
+				}
+			}
+			
+		}
+	}
 }

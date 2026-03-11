@@ -36,10 +36,7 @@ public class CanvasRenderableArray
 			{
 				positionsToAdd++;
 			}
-			else
-			{
-				newRenderableObjects[i] = renderableObjects[i + positionsToAdd];
-			}
+			newRenderableObjects[i] = renderableObjects[i + positionsToAdd];
 		}
 		renderableObjects = newRenderableObjects;
 	}

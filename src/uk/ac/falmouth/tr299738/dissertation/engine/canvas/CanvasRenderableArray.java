@@ -32,7 +32,7 @@ public class CanvasRenderableArray
 		int positionsToAdd = 0;
 		for (int i = 0; i < newRenderableObjects.length; i++)
 		{
-			if (renderableObjects[i] == item)
+			if (renderableObjects[i].equals(item))
 			{
 				positionsToAdd++;
 			}
@@ -41,6 +41,7 @@ public class CanvasRenderableArray
 				newRenderableObjects[i] = renderableObjects[i + positionsToAdd];
 			}
 		}
+		renderableObjects = newRenderableObjects;
 	}
 	
 	public RenderableObject[] GetArray()

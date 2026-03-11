@@ -61,4 +61,16 @@ public class ImageObject extends RenderableObject
 		// TODO Auto-generated method stub
 		return image.getHeight();
 	}
+	
+	public void ReplaceImage(String imagePath)
+	{
+		try
+		{
+			image = Image.createImage(imagePath);
+		}
+		catch (IOException exception)
+		{
+			System.out.println("Could not find image: " + imagePath);
+		}
+	}
 }

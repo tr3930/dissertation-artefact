@@ -104,7 +104,7 @@ public class FallingBlockGameMain implements Runnable
 					}
 				}
 			}
-			mainGameCanvas.UpdateDisplay(renderArray.GetArray(), 0xffffff);
+			mainGameCanvas.UpdateDisplay(renderArray.GetArray(), 0xffffff, true);
 		}
 	}
 	

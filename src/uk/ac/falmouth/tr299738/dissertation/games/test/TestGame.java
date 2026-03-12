@@ -60,7 +60,7 @@ public class TestGame implements Runnable
 			}
 			
 			RenderableObject[] objects = {testObject, testText, testUI};
-			mainGameCanvas.UpdateDisplay(objects, 0xa4adff);
+			mainGameCanvas.UpdateDisplay(objects, 0xa4adff, true);
 		}
 	}
 

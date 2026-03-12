@@ -23,11 +23,12 @@ public class MainMenu implements Runnable
 			new TextObject("Press 1 for falling block", 0xFFFFFF, Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, Font.SIZE_LARGE), 0, 0),
 			new TextObject("Press 2 for tile puzzle", 0xFFFFFF, Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, Font.SIZE_LARGE), 0, 15),
 		};
+		mainGameCanvas.UpdateDisplay(renderableObjects, 0x283178, true);
 	}
 	
 	public void run() 
 	{
-		mainGameCanvas.UpdateDisplay(renderableObjects, 0x283178);
+		
 		while (isRunning)
 		{
 			if (mainGameCanvas.IsKeyPressed(Keycodes.KEY_1))

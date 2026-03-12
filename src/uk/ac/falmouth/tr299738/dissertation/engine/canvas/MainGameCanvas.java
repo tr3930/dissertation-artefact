@@ -22,13 +22,17 @@ public class MainGameCanvas extends GameCanvas
 	}
 	
 	//Renders a frame when passed a list of renderable objects and a background colour
-	public void UpdateDisplay(RenderableObject[] objects, int backgroundColour)
+	public void UpdateDisplay(RenderableObject[] objects, int backgroundColour, boolean clearBackground)
 	{
 		//Sets the background colour by drawing a rectangle filling the entire canvas
 		//Note: every time an object is being drawn that requires a specific graphics colour
 		//it will be expected to set that colour itself before it draws it's object
-		graphics.setColor(backgroundColour);
-		graphics.fillRect(0, 0, getWidth(), getHeight());
+		if (clearBackground)
+		{
+			graphics.setColor(backgroundColour);
+			graphics.fillRect(0, 0, getWidth(), getHeight());
+		}
+		
 		
 		//Render each RenderableObject. Renderable objects later in the array bill be
 		//rendered on top of those that are earlier in the array.

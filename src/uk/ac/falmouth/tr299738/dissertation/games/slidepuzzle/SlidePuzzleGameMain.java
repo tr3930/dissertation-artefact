@@ -6,6 +6,7 @@ import uk.ac.falmouth.tr299738.dissertation.engine.canvas.CanvasRenderableArray;
 import uk.ac.falmouth.tr299738.dissertation.engine.canvas.MainGameCanvas;
 import uk.ac.falmouth.tr299738.dissertation.engine.input.Keycodes;
 import uk.ac.falmouth.tr299738.dissertation.engine.objects.ImageObject;
+import uk.ac.falmouth.tr299738.dissertation.engine.objects.RenderableObject;
 
 public class SlidePuzzleGameMain implements Runnable
 {
@@ -48,6 +49,7 @@ public class SlidePuzzleGameMain implements Runnable
 	
 	public void run() 
 	{
+		mainGameCanvas.UpdateDisplay(renderArray.GetArray(), 0x000000, false);
 		while (isRunning)
 		{
 			int[] input = CheckDirectionalInput();
@@ -77,8 +79,6 @@ public class SlidePuzzleGameMain implements Runnable
 			{
 				wasSelectInputProvidedLastFrame = false;
 			}
-			
-			mainGameCanvas.UpdateDisplay(renderArray.GetArray(), 0x000000);
 		}
 	}
 	
@@ -135,13 +135,15 @@ public class SlidePuzzleGameMain implements Runnable
 				
 				tileGrid[y][x] = new PuzzleTile(puzzleName, tileNumbers[y * GridConfiguration.GRID_HEIGHT_CELLS + x], x, y);
 				renderArray.AddItem(tileGrid[y][x].GetImageObject());
-				renderArray.AddItem(tileGrid[y][x].GetBorderObject());
+				//renderArray.AddItem(tileGrid[y][x].GetBorderObject());
 			}
 		}
 	}
 	
 	public void MoveSelector(int[] input)
 	{
+		int oldSelectorX = selectorX;
+		int oldSelectorY = selectorY;
 		selectorX += input[1];
 		if (selectorX >= GridConfiguration.GRID_WIDTH_CELLS)
 		{
@@ -161,8 +163,9 @@ public class SlidePuzzleGameMain implements Runnable
 		{
 			selectorY = 0;
 		}
-		
 		selectorObject.MoveObject(CalculateTilePosition(selectorX), CalculateTilePosition(selectorY));
+		RenderableObject[] objects = {tileGrid[oldSelectorY][oldSelectorX].GetImageObject(), selectorObject};
+		mainGameCanvas.UpdateDisplay(objects, 0x000000, false);
 	}
 	
 	private void ActivateSelector()
@@ -171,26 +174,33 @@ public class SlidePuzzleGameMain implements Runnable
 		{
 			selectedTile = tileGrid[selectorY][selectorX];
 			selectorObject.ReplaceImage(selectedImage);
+			RenderableObject[] objects = {selectorObject};
+			mainGameCanvas.UpdateDisplay(objects, 0x000000, false);
 		}
 		else
 		{
+			selectorObject.ReplaceImage(deselectedImage);
 			SwapTiles();
 			if (CheckForCompletion())
 			{
 				isRunning = false;
 				renderArray.RemoveItem(selectorObject);
-				mainGameCanvas.UpdateDisplay(renderArray.GetArray(), 0x000000);
+				//mainGameCanvas.UpdateDisplay(renderArray.GetArray(), 0x000000, false);
 			}
-			selectorObject.ReplaceImage(deselectedImage);
 		}
 	}
 	
 	private void SwapTiles()
 	{
+		RenderableObject[] objects = {tileGrid[selectorY][selectorX].GetImageObject(), selectedTile.GetImageObject(), selectorObject};
+		
 		tileGrid[selectorY][selectorX].MoveTile(selectedTile.GetGridX(), selectedTile.GetGridY());
 		tileGrid[selectedTile.GetGridY()][selectedTile.GetGridX()] = tileGrid[selectorY][selectorX];
 		selectedTile.MoveTile(selectorX, selectorY);
 		tileGrid[selectorY][selectorX] = selectedTile;
+
+		
+		mainGameCanvas.UpdateDisplay(objects, 0x000000, false);
 		selectedTile = null;
 	}
 	

@@ -13,6 +13,7 @@ public class MainGameCanvas extends GameCanvas
 	private Graphics graphics = getGraphics();
 	
 	private boolean[] pressedKeys = new boolean[17];
+	KeypressReceiver keypressReceiver;
 	
 	
 	public MainGameCanvas(boolean suppressKeyEvents) 
@@ -54,10 +55,23 @@ public class MainGameCanvas extends GameCanvas
 	protected void keyPressed(int pressedKeyCode)
 	{
 		pressedKeys[Keycodes.ConvertRawCanvasKeycode(pressedKeyCode)] = true;
+		if (keypressReceiver != null)
+		{
+			keypressReceiver.KeyPress(Keycodes.ConvertRawCanvasKeycode(pressedKeyCode));
+		}
 	}
 	
 	protected void keyReleased(int pressedKeyCode)
 	{
 		pressedKeys[Keycodes.ConvertRawCanvasKeycode(pressedKeyCode)] = false;
+		if (keypressReceiver != null)
+		{
+			keypressReceiver.KeyRelease(Keycodes.ConvertRawCanvasKeycode(pressedKeyCode));
+		}
+	}
+	
+	public void SetKeypressReceiver(KeypressReceiver receiver)
+	{
+		keypressReceiver = receiver;
 	}
 }

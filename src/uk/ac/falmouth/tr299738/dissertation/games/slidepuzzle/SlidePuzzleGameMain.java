@@ -5,10 +5,11 @@ import java.util.Random;
 import uk.ac.falmouth.tr299738.dissertation.engine.canvas.CanvasRenderableArray;
 import uk.ac.falmouth.tr299738.dissertation.engine.canvas.MainGameCanvas;
 import uk.ac.falmouth.tr299738.dissertation.engine.input.Keycodes;
+import uk.ac.falmouth.tr299738.dissertation.engine.input.KeypressReceiver;
 import uk.ac.falmouth.tr299738.dissertation.engine.objects.ImageObject;
 import uk.ac.falmouth.tr299738.dissertation.engine.objects.RenderableObject;
 
-public class SlidePuzzleGameMain implements Runnable
+public class SlidePuzzleGameMain implements Runnable, KeypressReceiver
 {
 	private boolean isRunning = true;
 	CanvasRenderableArray renderArray;
@@ -50,6 +51,9 @@ public class SlidePuzzleGameMain implements Runnable
 	public void run() 
 	{
 		mainGameCanvas.UpdateDisplay(renderArray.GetArray(), 0x000000, false);
+		KeypressReceiver receiver = this;
+		mainGameCanvas.SetKeypressReceiver(receiver);
+		/*
 		while (isRunning)
 		{
 			int[] input = CheckDirectionalInput();
@@ -80,6 +84,7 @@ public class SlidePuzzleGameMain implements Runnable
 				wasSelectInputProvidedLastFrame = false;
 			}
 		}
+		*/
 	}
 	
 	private int[] CheckDirectionalInput()
@@ -220,5 +225,39 @@ public class SlidePuzzleGameMain implements Runnable
 			}
 		}
 		return isComplete;
+	}
+
+	public void KeyPress(int keyCode) 
+	{
+		if (keyCode == Keycodes.KEY_UP)
+		{
+			int[] input = {1, 0};
+			MoveSelector(input);
+		}
+		else if (keyCode == Keycodes.KEY_DOWN)
+		{
+			int[] input = {-1, 0};
+			MoveSelector(input);
+		}
+		else if (keyCode == Keycodes.KEY_LEFT)
+		{
+			int[] input = {0, -1};
+			MoveSelector(input);
+		}
+		else if (keyCode == Keycodes.KEY_RIGHT)
+		{
+			int[] input = {0, 1};
+			MoveSelector(input);
+		}
+		else if (keyCode == Keycodes.KEY_CONFIRM)
+		{
+			ActivateSelector();
+		}
+	}
+
+	public void KeyRelease(int keyCode) 
+	{
+		// TODO Auto-generated method stub
+		
 	}
 }

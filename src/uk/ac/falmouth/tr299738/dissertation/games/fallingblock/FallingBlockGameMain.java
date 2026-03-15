@@ -73,6 +73,10 @@ public class FallingBlockGameMain implements Runnable
 	private final int STANDARD_DESCEND_INTERVAL = 1000;
 	private final int KEYPRESS_MOVE_INTERVAL = 50;
 	
+	private final int ROTATE_ANGLE = 90;
+	
+	boolean rotatedLastFrame = false;
+	
 	public void run() 
 	{
 		
@@ -86,6 +90,16 @@ public class FallingBlockGameMain implements Runnable
 			{
 				MoveShapeHorizontal(directionInput[1]);
 				timeOfLastMoveHorizontal = System.currentTimeMillis();
+			}
+			
+			if (!rotatedLastFrame && mainGameCanvas.IsKeyPressed(Keycodes.KEY_CONFIRM))
+			{
+				RotateCurrentShape();
+				rotatedLastFrame = true;
+			}
+			else
+			{
+				rotatedLastFrame = false;
 			}
 			
 			//Move shape down if the time since the last descent has passed a set interval
@@ -220,7 +234,8 @@ public class FallingBlockGameMain implements Runnable
 		String blockSpriteImage = blockSpriteImages[random.nextInt(blockSpriteImages.length)];
 		for (int i = 0; i < 4; i++)
 		{
-			shape[i] = new BlockTile(currentShapeId + 1, blockSpriteImage, shapeConfiguration[i][1], shapeConfiguration[i][0]);
+			shape[i] = new BlockTile(currentShapeId + 1, blockSpriteImage, shapeConfiguration[i][1], shapeConfiguration[i][0], 
+					shapeConfiguration[i][1] - shapeConfiguration[0][1], shapeConfiguration[i][0] - shapeConfiguration[0][0]);
 		}
 		return shape;
 	}
@@ -255,7 +270,48 @@ public class FallingBlockGameMain implements Runnable
 	
 	private void RotateCurrentShape()
 	{
+		int centreX = currentShape[0].gridCellX;
+		int centreY = currentShape[0].gridCellY;
 		
+		int[] rotatedXValues = new int[4];
+		int[] rotatedYValues = new int[4];
+		
+		boolean canRotate = true;
+		
+		for (int i = 0; i < currentShape.length; i++)
+		{
+			rotatedXValues[i] = currentShape[i].CalculateRotatedRelativeX(ROTATE_ANGLE) + centreX;
+			rotatedYValues[i] = currentShape[i].CalculateRotatedRelativeY(ROTATE_ANGLE) + centreY;
+			if (rotatedXValues[i] < 0 || rotatedXValues[i] >= GridConfiguration.GRID_WIDTH_CELLS
+					|| rotatedYValues[i] < 0 || rotatedYValues[i] >= GridConfiguration.GRID_HEIGHT_CELLS)
+			{
+				canRotate = false;
+				break;
+			}
+			if (gameGrid[rotatedYValues[i]][rotatedXValues[i]] != null)
+			{
+				if (gameGrid[rotatedYValues[i]][rotatedXValues[i]].GetShapeId() != currentShapeId)
+				{
+					canRotate = false;
+					break;
+				}
+			}
+		}
+		
+		if (canRotate)
+		{
+			for (int i = 0; i < currentShape.length; i++)
+			{
+				gameGrid[currentShape[i].gridCellY][currentShape[i].gridCellX] = null;
+			}
+			for (int i = 0; i < currentShape.length; i++)
+			{
+				currentShape[i].MoveCell(rotatedXValues[i], rotatedYValues[i]);
+				currentShape[i].UpdateRotationRelative(rotatedXValues[i] - centreX, rotatedXValues[i] - centreY);
+				gameGrid[rotatedYValues[i]][rotatedXValues[i]] = currentShape[i];
+				
+			}
+		}
 	}
 	
 	private void LandShape()
@@ -316,4 +372,5 @@ public class FallingBlockGameMain implements Runnable
 			
 		}
 	}
+	
 }

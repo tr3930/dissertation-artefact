@@ -43,7 +43,7 @@ public class SlidePuzzleGameMain implements Runnable, KeypressReceiver
 	
 	String image;
 	
-	Font textFont = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, Font.SIZE_LARGE);
+	Font textFont = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, Font.SIZE_MEDIUM);
 	
 	public SlidePuzzleGameMain(MainGameCanvas canvas)
 	{

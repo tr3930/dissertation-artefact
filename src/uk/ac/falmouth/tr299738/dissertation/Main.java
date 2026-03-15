@@ -23,7 +23,7 @@ public class Main extends MIDlet
 	}
 
 	protected void startApp() throws MIDletStateChangeException {
-		displayCanvas = new MainGameCanvas(false);
+		displayCanvas = new MainGameCanvas(false); 
 		Display display = Display.getDisplay(this);
 		display.setCurrent(displayCanvas);
 		MainMenu mainMenu = new MainMenu(displayCanvas);

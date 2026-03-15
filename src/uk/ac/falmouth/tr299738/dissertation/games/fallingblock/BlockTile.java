@@ -11,7 +11,10 @@ public class BlockTile
 	public int gridCellX;
 	public int gridCellY;
 	
-	public BlockTile(int newShapeId, String tileImageName, int startingX, int startingY)
+	private int relativeOriginX;
+	private int relativeOriginY;
+	
+	public BlockTile(int newShapeId, String tileImageName, int startingX, int startingY, int originX, int originY)
 	{
 		spriteObject = new SpriteObject("/images/fallingblock/blocks/" + tileImageName, 
 				GridConfiguration.GRID_START_X + startingX * GridConfiguration.TILE_WIDTH_PIXELS, 
@@ -19,6 +22,8 @@ public class BlockTile
 		shapeId = newShapeId;
 		gridCellX = startingX;
 		gridCellY = startingY;
+		relativeOriginX = originX;
+		relativeOriginY = originY;
 	}
 	
 	public int GetShapeId()
@@ -35,8 +40,35 @@ public class BlockTile
 				GridConfiguration.CalcualateYPositionForGridCell(gridCellY));
 	}
 	
+	public int GetRelativeOriginX()
+	{
+		return relativeOriginX;
+	}
+	
+	public int GetRelativeOriginY()
+	{
+		return relativeOriginY;
+	}
+	
 	public SpriteObject GetSpriteObject()
 	{
 		return spriteObject;
+	}
+	
+	
+	//Rotations use the equations outlined at: https://academo.org/demos/rotation-about-point/
+	public int CalculateRotatedRelativeX(int angle)
+	{
+		return (int)((float)relativeOriginX * Math.cos((float)angle) - (float)relativeOriginY * Math.sin((float)angle));
+	}
+	
+	public int CalculateRotatedRelativeY(int angle)
+	{
+		return (int)((float)relativeOriginY * Math.cos((float)angle) + (float)(relativeOriginX) * Math.sin((float)angle));
+	}
+	
+	public void UpdateRotationRelative(int newX, int newY)
+	{
+		
 	}
 }

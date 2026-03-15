@@ -2,12 +2,15 @@ package uk.ac.falmouth.tr299738.dissertation.games.slidepuzzle;
 
 import java.util.Random;
 
+import javax.microedition.lcdui.Font;
+
 import uk.ac.falmouth.tr299738.dissertation.engine.canvas.CanvasRenderableArray;
 import uk.ac.falmouth.tr299738.dissertation.engine.canvas.MainGameCanvas;
 import uk.ac.falmouth.tr299738.dissertation.engine.input.Keycodes;
 import uk.ac.falmouth.tr299738.dissertation.engine.input.KeypressReceiver;
 import uk.ac.falmouth.tr299738.dissertation.engine.objects.ImageObject;
 import uk.ac.falmouth.tr299738.dissertation.engine.objects.RenderableObject;
+import uk.ac.falmouth.tr299738.dissertation.engine.objects.TextObject;
 
 public class SlidePuzzleGameMain implements Runnable, KeypressReceiver
 {
@@ -38,11 +41,18 @@ public class SlidePuzzleGameMain implements Runnable, KeypressReceiver
 	
 	String[] images = {"starfish", "lake", "seagull", "aurora"};
 	
+	String image;
+	
+	Font textFont = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, Font.SIZE_LARGE);
+	
 	public SlidePuzzleGameMain(MainGameCanvas canvas)
 	{
 		renderArray = new CanvasRenderableArray();
 		renderArray.AddItem(new ImageObject("/images/tilepuzzle/bg.png", 0, 0));
-		SetupTileGrid(images[random.nextInt(images.length)]);
+		image = images[random.nextInt(images.length)];
+		SetupTileGrid(image);
+		renderArray.AddItem(new ImageObject("/images/tilepuzzle/puzzleexamples/" + image + ".jpg", 160, 240));
+		renderArray.AddItem(new TextObject("Completed Image:", 0xFFFFFF, textFont, 10, 240));
 		selectorObject = new ImageObject("/images/tilepuzzle/select/select1.png", CalculateTilePosition(0), CalculateTilePosition(0));
 		renderArray.AddItem(selectorObject);
 		mainGameCanvas = canvas;
@@ -57,6 +67,7 @@ public class SlidePuzzleGameMain implements Runnable, KeypressReceiver
 	
 	private int[] CheckDirectionalInput()
 	{
+		
 		int[] directionalInput = {0, 0};
 		if (mainGameCanvas.IsKeyPressed(Keycodes.KEY_DOWN) || mainGameCanvas.IsKeyPressed(Keycodes.KEY_9))
 		{

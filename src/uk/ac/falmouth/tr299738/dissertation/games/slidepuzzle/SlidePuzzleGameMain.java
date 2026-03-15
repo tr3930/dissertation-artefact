@@ -36,7 +36,7 @@ public class SlidePuzzleGameMain implements Runnable, KeypressReceiver
 	String deselectedImage = "/images/tilepuzzle/select/select1.png";
 	String selectedImage = "/images/tilepuzzle/select/select2.png";
 	
-	String[] images = {"starfish", "lake", "seagull"};
+	String[] images = {"starfish", "lake", "seagull", "aurora"};
 	
 	public SlidePuzzleGameMain(MainGameCanvas canvas)
 	{
@@ -53,38 +53,6 @@ public class SlidePuzzleGameMain implements Runnable, KeypressReceiver
 		mainGameCanvas.UpdateDisplay(renderArray.GetArray(), 0x000000, false);
 		KeypressReceiver receiver = this;
 		mainGameCanvas.SetKeypressReceiver(receiver);
-		/*
-		while (isRunning)
-		{
-			int[] input = CheckDirectionalInput();
-			if (input[0] != 0 || input[1] != 0) //Selector movement
-			{
-				if (!wasMovementInputProvidedLastFrame)
-				{
-					MoveSelector(input);
-				}
-				wasMovementInputProvidedLastFrame = true;
-			}
-			else
-			{
-				wasMovementInputProvidedLastFrame = false;
-			}
-			
-			boolean selectInput = mainGameCanvas.IsKeyPressed(Keycodes.KEY_CONFIRM);
-			if (selectInput)
-			{
-				if (!wasSelectInputProvidedLastFrame)
-				{
-					ActivateSelector();
-				}
-				wasSelectInputProvidedLastFrame = true;
-			}
-			else
-			{
-				wasSelectInputProvidedLastFrame = false;
-			}
-		}
-		*/
 	}
 	
 	private int[] CheckDirectionalInput()
@@ -190,7 +158,7 @@ public class SlidePuzzleGameMain implements Runnable, KeypressReceiver
 			{
 				isRunning = false;
 				renderArray.RemoveItem(selectorObject);
-				//mainGameCanvas.UpdateDisplay(renderArray.GetArray(), 0x000000, false);
+				mainGameCanvas.UpdateDisplay(renderArray.GetArray(), 0x000000, false);
 			}
 		}
 	}

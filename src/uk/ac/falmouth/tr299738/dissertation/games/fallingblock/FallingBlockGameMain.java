@@ -14,7 +14,7 @@ import uk.ac.falmouth.tr299738.dissertation.engine.input.KeypressReceiver;
 import uk.ac.falmouth.tr299738.dissertation.engine.objects.*;
 
 //This class is the mainloop for the falling block game inspired by tetris
-public class FallingBlockGameMain implements Runnable, KeypressReceiver
+public class FallingBlockGameMain
 {
 	MainGameCanvas mainGameCanvas;
 	
@@ -34,7 +34,7 @@ public class FallingBlockGameMain implements Runnable, KeypressReceiver
 		renderArray.AddItem(linesText);
 		renderArray.AddItem(timeText);
 		random = new Random();
-		mainGameCanvas.SetKeypressReceiver(this);
+		mainGameCanvas.DisableKeypressReceiver();
 		timer.schedule(descend, 0, 10);
 	}
 	
@@ -85,13 +85,6 @@ public class FallingBlockGameMain implements Runnable, KeypressReceiver
 	Timer timer = new Timer();
 	FallingBlockDescendLogic descend = new FallingBlockDescendLogic(this);
 	
-	public void run() 
-	{
-		while (isGameRunning)
-		{
-			
-		}
-	}
 	
 	public void GameIteration()
 	{
@@ -398,20 +391,7 @@ public class FallingBlockGameMain implements Runnable, KeypressReceiver
 			}
 		}
 	}
-
-	public void KeyPress(int keyCode) 
-	{
-		
-	}
-
-	public void KeyRelease(int keyCode) {
-		// TODO Auto-generated method stub
-		
-	}
 	
-	public long GetTimeOfLastDescend()
-	{
-		return timeOfLastMoveDown;
-	}
+	
 	
 }

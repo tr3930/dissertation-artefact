@@ -33,7 +33,6 @@ public class MainMenu implements KeypressReceiver
 		if (keyCode == Keycodes.KEY_1)
 		{
 			FallingBlockGameMain fallingBlockGame = new FallingBlockGameMain(mainGameCanvas);
-			fallingBlockGame.run();
 		}
 		else if (keyCode == Keycodes.KEY_2)
 		{

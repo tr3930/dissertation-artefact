@@ -35,7 +35,7 @@ public class FallingBlockGameMain
 		renderArray.AddItem(timeText);
 		random = new Random();
 		mainGameCanvas.DisableKeypressReceiver();
-		timer.schedule(descend, 0, 10);
+		timer.schedule(descend, 0, 1);
 	}
 	
 	String[] blockSpriteImages = {"block.png", "block_2.png", "block_3.png", "block_4.png", "block_5.png"};
@@ -89,6 +89,7 @@ public class FallingBlockGameMain
 	public void GameIteration()
 	{
 		int[] directionInput = CheckDirectionalInput();
+		boolean updateDisplay = false;
 		timeText.UpdateText(String.valueOf((System.currentTimeMillis() / 1000) - startingTime));
 		
 		if (System.currentTimeMillis() > timeOfLastMoveHorizontal + KEYPRESS_MOVE_INTERVAL
@@ -96,12 +97,14 @@ public class FallingBlockGameMain
 		{
 			MoveShapeHorizontal(directionInput[1]);
 			timeOfLastMoveHorizontal = System.currentTimeMillis();
+			updateDisplay = true;
 		}
 		
 		if (!rotatedLastFrame && mainGameCanvas.IsKeyPressed(Keycodes.KEY_CONFIRM))
 		{
 			RotateCurrentShape();
 			rotatedLastFrame = true;
+			updateDisplay = true;
 		}
 		else
 		{
@@ -123,8 +126,12 @@ public class FallingBlockGameMain
 					renderArray.AddItem(currentShape[i].GetSpriteObject());
 				}
 			}
+			updateDisplay = true;
 		}
-		mainGameCanvas.UpdateDisplay(renderArray.GetArray(), 0xffffff, true);
+		if (updateDisplay)
+		{
+			mainGameCanvas.UpdateDisplay(renderArray.GetArray(), 0xffffff, true);
+		}
 	}
 	
 	//Checks which direction keys have been pressed. Uses UP, DOWN, LEFT, RIGHT and 3, 9, 4, 6 keys

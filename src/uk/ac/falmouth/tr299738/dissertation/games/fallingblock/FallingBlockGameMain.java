@@ -1,5 +1,7 @@
 package uk.ac.falmouth.tr299738.dissertation.games.fallingblock;
 
+import java.util.Date;
+import java.util.Timer;
 import java.util.Vector;
 import java.util.Random;
 
@@ -8,10 +10,11 @@ import javax.microedition.lcdui.Font;
 import uk.ac.falmouth.tr299738.dissertation.engine.canvas.CanvasRenderableArray;
 import uk.ac.falmouth.tr299738.dissertation.engine.canvas.MainGameCanvas;
 import uk.ac.falmouth.tr299738.dissertation.engine.input.Keycodes;
+import uk.ac.falmouth.tr299738.dissertation.engine.input.KeypressReceiver;
 import uk.ac.falmouth.tr299738.dissertation.engine.objects.*;
 
 //This class is the mainloop for the falling block game inspired by tetris
-public class FallingBlockGameMain implements Runnable
+public class FallingBlockGameMain implements Runnable, KeypressReceiver
 {
 	MainGameCanvas mainGameCanvas;
 	
@@ -31,6 +34,8 @@ public class FallingBlockGameMain implements Runnable
 		renderArray.AddItem(linesText);
 		renderArray.AddItem(timeText);
 		random = new Random();
+		mainGameCanvas.SetKeypressReceiver(this);
+		timer.schedule(descend, 0, 10);
 	}
 	
 	String[] blockSpriteImages = {"block.png", "block_2.png", "block_3.png", "block_4.png", "block_5.png"};
@@ -77,53 +82,60 @@ public class FallingBlockGameMain implements Runnable
 	
 	boolean rotatedLastFrame = false;
 	
+	Timer timer = new Timer();
+	FallingBlockDescendLogic descend = new FallingBlockDescendLogic(this);
+	
 	public void run() 
 	{
-		
 		while (isGameRunning)
 		{
-			int[] directionInput = CheckDirectionalInput();
-			timeText.UpdateText(String.valueOf((System.currentTimeMillis() / 1000) - startingTime));
 			
-			if (System.currentTimeMillis() > timeOfLastMoveHorizontal + KEYPRESS_MOVE_INTERVAL
-					&& directionInput[1] != 0)
-			{
-				MoveShapeHorizontal(directionInput[1]);
-				timeOfLastMoveHorizontal = System.currentTimeMillis();
-			}
-			
-			if (!rotatedLastFrame && mainGameCanvas.IsKeyPressed(Keycodes.KEY_CONFIRM))
-			{
-				RotateCurrentShape();
-				rotatedLastFrame = true;
-			}
-			else
-			{
-				rotatedLastFrame = false;
-			}
-			
-			//Move shape down if the time since the last descent has passed a set interval
-			if (System.currentTimeMillis() > timeOfLastMoveDown + STANDARD_DESCEND_INTERVAL 
-					|| (System.currentTimeMillis() > timeOfLastMoveDown + KEYPRESS_MOVE_INTERVAL 
-							&& directionInput[0] < 0))
-			{
-				timeOfLastMoveDown = System.currentTimeMillis();
-				DescendShape();
-				if (currentShape.length == 0)
-				{
-					AddNewShapeToGrid(CreateShape());
-					for (int i = 0; i < currentShape.length; i++)
-					{
-						renderArray.AddItem(currentShape[i].GetSpriteObject());
-					}
-				}
-			}
-			mainGameCanvas.UpdateDisplay(renderArray.GetArray(), 0xffffff, true);
 		}
 	}
 	
+	public void GameIteration()
+	{
+		int[] directionInput = CheckDirectionalInput();
+		timeText.UpdateText(String.valueOf((System.currentTimeMillis() / 1000) - startingTime));
+		
+		if (System.currentTimeMillis() > timeOfLastMoveHorizontal + KEYPRESS_MOVE_INTERVAL
+				&& directionInput[1] != 0)
+		{
+			MoveShapeHorizontal(directionInput[1]);
+			timeOfLastMoveHorizontal = System.currentTimeMillis();
+		}
+		
+		if (!rotatedLastFrame && mainGameCanvas.IsKeyPressed(Keycodes.KEY_CONFIRM))
+		{
+			RotateCurrentShape();
+			rotatedLastFrame = true;
+		}
+		else
+		{
+			rotatedLastFrame = false;
+		}
+		
+		//Move shape down if the time since the last descent has passed a set interval
+		if (System.currentTimeMillis() > timeOfLastMoveDown + STANDARD_DESCEND_INTERVAL 
+				|| (System.currentTimeMillis() > timeOfLastMoveDown + KEYPRESS_MOVE_INTERVAL 
+						&& directionInput[0] < 0))
+		{
+			timeOfLastMoveDown = System.currentTimeMillis();
+			DescendShape();
+			if (currentShape.length == 0)
+			{
+				AddNewShapeToGrid(CreateShape());
+				for (int i = 0; i < currentShape.length; i++)
+				{
+					renderArray.AddItem(currentShape[i].GetSpriteObject());
+				}
+			}
+		}
+		mainGameCanvas.UpdateDisplay(renderArray.GetArray(), 0xffffff, true);
+	}
+	
 	//Checks which direction keys have been pressed. Uses UP, DOWN, LEFT, RIGHT and 3, 9, 4, 6 keys
-	private int[] CheckDirectionalInput()
+	public int[] CheckDirectionalInput()
 	{
 		int[] directionalInput = {0, 0};
 		if (mainGameCanvas.IsKeyPressed(Keycodes.KEY_DOWN) || mainGameCanvas.IsKeyPressed(Keycodes.KEY_9))
@@ -371,6 +383,35 @@ public class FallingBlockGameMain implements Runnable
 			}
 			
 		}
+	}
+	
+	public void MoveShapeDown()
+	{
+		timeOfLastMoveDown = System.currentTimeMillis();
+		DescendShape();
+		if (currentShape.length == 0)
+		{
+			AddNewShapeToGrid(CreateShape());
+			for (int i = 0; i < currentShape.length; i++)
+			{
+				renderArray.AddItem(currentShape[i].GetSpriteObject());
+			}
+		}
+	}
+
+	public void KeyPress(int keyCode) 
+	{
+		
+	}
+
+	public void KeyRelease(int keyCode) {
+		// TODO Auto-generated method stub
+		
+	}
+	
+	public long GetTimeOfLastDescend()
+	{
+		return timeOfLastMoveDown;
 	}
 	
 }

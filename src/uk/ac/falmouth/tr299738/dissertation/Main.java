@@ -27,7 +27,6 @@ public class Main extends MIDlet
 		Display display = Display.getDisplay(this);
 		display.setCurrent(displayCanvas);
 		MainMenu mainMenu = new MainMenu(displayCanvas);
-		mainMenu.run();
 	}
 	
 }

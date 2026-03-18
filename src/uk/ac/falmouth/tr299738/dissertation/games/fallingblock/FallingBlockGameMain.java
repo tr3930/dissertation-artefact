@@ -100,11 +100,14 @@ public class FallingBlockGameMain
 			updateDisplay = true;
 		}
 		
-		if (!rotatedLastFrame && mainGameCanvas.IsKeyPressed(Keycodes.KEY_CONFIRM))
+		if (mainGameCanvas.IsKeyPressed(Keycodes.KEY_CONFIRM))
 		{
-			RotateCurrentShape();
-			rotatedLastFrame = true;
-			updateDisplay = true;
+			if (!rotatedLastFrame)
+			{
+				RotateCurrentShape();
+				rotatedLastFrame = true;
+				updateDisplay = true;
+			}			
 		}
 		else
 		{

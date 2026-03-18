@@ -22,15 +22,12 @@ public class FallingBlockGameMain
 	public FallingBlockGameMain(MainGameCanvas canvas)
 	{
 		mainGameCanvas = canvas;
-		scoreText = new TextObject("0", textColour, gameFont, 170, 16);
-		linesText = new TextObject("0", textColour, gameFont, 170, 53);
-		timeText = new TextObject("0", textColour, gameFont, 170, 92);
+		linesText = new TextObject("0", textColour, gameFont, 170, 16);
+		timeText = new TextObject("0", textColour, gameFont, 170, 53);
 		renderArray = new CanvasRenderableArray();
 		renderArray.AddItem(new ImageObject("/images/fallingblock/bg.png", 0, 0));
-		renderArray.AddItem(new TextObject("Score:", 0xFFFFFF, gameFont, 170, 3));
-		renderArray.AddItem(new TextObject("Lines:", 0xFFFFFF, gameFont, 170, 40));
-		renderArray.AddItem(new TextObject("Time:", 0xFFFFFF, gameFont, 170, 79));
-		renderArray.AddItem(scoreText);
+		renderArray.AddItem(new TextObject("Lines:", 0xFFFFFF, gameFont, 170, 3));
+		renderArray.AddItem(new TextObject("Time:", 0xFFFFFF, gameFont, 170, 40));
 		renderArray.AddItem(linesText);
 		renderArray.AddItem(timeText);
 		random = new Random();
@@ -57,11 +54,10 @@ public class FallingBlockGameMain
 	BlockTile[] currentShape = new BlockTile[0];
 	int currentShapeId;
 	
-	TextObject scoreText;
 	TextObject linesText;
 	TextObject timeText;
  	
-	Font gameFont = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, Font.SIZE_LARGE);
+	Font gameFont = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, Font.SIZE_MEDIUM);
 	int textColour = 0xFFFFFF;
 	
 	CanvasRenderableArray renderArray;

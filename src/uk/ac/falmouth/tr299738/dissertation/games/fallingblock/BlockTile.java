@@ -57,18 +57,21 @@ public class BlockTile
 	
 	
 	//Rotations use the equations outlined at: https://academo.org/demos/rotation-about-point/
-	public int CalculateRotatedRelativeX(int angle)
+	public int CalculateRotatedRelativeX(double angle)
 	{
-		return (int)((float)relativeOriginX * Math.cos((float)angle) - (float)relativeOriginY * Math.sin((float)angle));
+		angle = Math.toRadians(angle);
+		return (int)(((double)relativeOriginX * Math.cos(angle)) - ((double)relativeOriginY * Math.sin(angle)));
 	}
 	
-	public int CalculateRotatedRelativeY(int angle)
+	public int CalculateRotatedRelativeY(double angle)
 	{
-		return (int)((float)relativeOriginY * Math.cos((float)angle) + (float)(relativeOriginX) * Math.sin((float)angle));
+		angle = Math.toRadians(angle);
+		return (int)(((double)relativeOriginY * Math.cos(angle)) + ((double)relativeOriginX * Math.sin(angle)));
 	}
 	
 	public void UpdateRotationRelative(int newX, int newY)
 	{
-		
+		relativeOriginX = newX;
+		relativeOriginY = newY;
 	}
 }

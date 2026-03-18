@@ -67,6 +67,8 @@ public class FallingBlockGameMain
 	
 	long startingTime = System.currentTimeMillis() / 1000;
 	
+	int completedLines = 0;
+	
 	Random random;
 	
 	boolean isGameRunning = true;
@@ -335,6 +337,7 @@ public class FallingBlockGameMain
 	{
 		boolean gridRequiresMoving = false;
 		int[] lineMovementAmount = new int[GridConfiguration.GRID_HEIGHT_CELLS];
+		int maxLineMovement = 0;
 		
 		for (int y = 0; y < GridConfiguration.GRID_HEIGHT_CELLS; y++)
 		{
@@ -360,7 +363,8 @@ public class FallingBlockGameMain
 				gameGrid[y] = new BlockTile[GridConfiguration.GRID_WIDTH_CELLS];
 			}
 		}
-		
+		completedLines += lineMovementAmount[0];
+		linesText.UpdateText(String.valueOf(completedLines));
 		if (gridRequiresMoving)
 		{
 			for (int i = 0; i < GridConfiguration.GRID_HEIGHT_CELLS; i++)

@@ -322,7 +322,7 @@ public class FallingBlockGameMain
 			for (int i = 0; i < currentShape.length; i++)
 			{
 				currentShape[i].MoveCell(rotatedXValues[i], rotatedYValues[i]);
-				currentShape[i].UpdateRotationRelative(rotatedXValues[i] - centreX, rotatedXValues[i] - centreY);
+				currentShape[i].UpdateRotationRelative(rotatedXValues[i] - centreX, rotatedYValues[i] - centreY);
 				gameGrid[rotatedYValues[i]][rotatedXValues[i]] = currentShape[i];
 				
 			}

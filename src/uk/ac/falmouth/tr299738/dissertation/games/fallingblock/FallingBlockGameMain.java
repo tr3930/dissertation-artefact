@@ -42,11 +42,11 @@ public class FallingBlockGameMain
 	
 	//Starting grid co-ordinates for each shape type. This game uses the standard tetris shapes
 	int[][][] shapeStartingConfigurations = {{{0,4},{0,5},{1,4},{1,5}}, //Square
-			{{0,3},{0,4},{0,5},{0,6}}, //Line
-			{{1,3},{1,4},{1,5},{0,5}}, //L-Shape
-			{{0,3},{1,3},{1,4},{1,5}}, //Backwards L-Shape
-			{{1,3},{1,4},{1,5},{0,4}}, //T-Shape
-			{{0,3},{0,4},{1,4},{1,5}}}; //S-Shape
+			{{0,4},{0,3},{0,5},{0,6}}, //Line
+			{{1,4},{1,3},{1,5},{0,5}}, //L-Shape
+			{{1,4},{1,3},{0,3},{1,5}}, //Backwards L-Shape
+			{{1,4},{1,3},{1,5},{0,4}}, //T-Shape
+			{{0,4},{0,3},{1,4},{1,5}}}; //S-Shape
 	
 	//This represents the grid the game will be played on
 	//Each cell contains a number representing the piece it contains

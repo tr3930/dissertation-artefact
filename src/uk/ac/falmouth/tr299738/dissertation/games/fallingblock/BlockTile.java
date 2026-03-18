@@ -60,13 +60,13 @@ public class BlockTile
 	public int CalculateRotatedRelativeX(double angle)
 	{
 		angle = Math.toRadians(angle);
-		return (int)(((double)relativeOriginX * Math.cos(angle)) - ((double)relativeOriginY * Math.sin(angle)));
+		return ((int)((double)relativeOriginX * Math.cos(angle)) - (int)((double)relativeOriginY * Math.sin(angle)));
 	}
 	
 	public int CalculateRotatedRelativeY(double angle)
 	{
 		angle = Math.toRadians(angle);
-		return (int)(((double)relativeOriginY * Math.cos(angle)) + ((double)relativeOriginX * Math.sin(angle)));
+		return ((int)((double)relativeOriginY * Math.cos(angle)) + (int)((double)relativeOriginX * Math.sin(angle)));
 	}
 	
 	public void UpdateRotationRelative(int newX, int newY)

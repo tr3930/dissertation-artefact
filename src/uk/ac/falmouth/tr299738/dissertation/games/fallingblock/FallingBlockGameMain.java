@@ -272,6 +272,7 @@ public class FallingBlockGameMain
 		if (failGame)
 		{
 			isGameRunning = false;
+			renderArray.AddItem(new TextObject("Game Failed", textColour, gameFont, 0, 300));
 		}
 		else
 		{

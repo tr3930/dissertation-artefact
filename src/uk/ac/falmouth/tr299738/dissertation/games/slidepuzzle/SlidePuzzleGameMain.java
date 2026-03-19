@@ -169,6 +169,7 @@ public class SlidePuzzleGameMain implements Runnable, KeypressReceiver
 			{
 				isRunning = false;
 				renderArray.RemoveItem(selectorObject);
+				renderArray.AddItem(new TextObject("Puzzle Complete", 0xFFFFFF, textFont, 0, 300));
 				mainGameCanvas.UpdateDisplay(renderArray.GetArray(), 0x000000, false);
 			}
 		}

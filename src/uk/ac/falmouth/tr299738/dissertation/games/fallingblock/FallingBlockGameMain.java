@@ -98,7 +98,7 @@ public class FallingBlockGameMain
 			updateDisplay = true;
 		}
 		
-		if (mainGameCanvas.IsKeyPressed(Keycodes.KEY_CONFIRM))
+		if (mainGameCanvas.IsKeyPressed(Keycodes.KEY_CONFIRM) || mainGameCanvas.IsKeyPressed(Keycodes.KEY_5))
 		{
 			if (!rotatedLastFrame)
 			{
@@ -139,7 +139,7 @@ public class FallingBlockGameMain
 	public int[] CheckDirectionalInput()
 	{
 		int[] directionalInput = {0, 0};
-		if (mainGameCanvas.IsKeyPressed(Keycodes.KEY_DOWN) || mainGameCanvas.IsKeyPressed(Keycodes.KEY_9))
+		if (mainGameCanvas.IsKeyPressed(Keycodes.KEY_DOWN) || mainGameCanvas.IsKeyPressed(Keycodes.KEY_8))
 		{
 			directionalInput[0] -= 1;
 		}
@@ -272,7 +272,9 @@ public class FallingBlockGameMain
 		if (failGame)
 		{
 			isGameRunning = false;
+			timer.cancel();
 			renderArray.AddItem(new TextObject("Game Failed", textColour, gameFont, 0, 300));
+			mainGameCanvas.UpdateDisplay(renderArray.GetArray(), 0x000000, false);
 		}
 		else
 		{

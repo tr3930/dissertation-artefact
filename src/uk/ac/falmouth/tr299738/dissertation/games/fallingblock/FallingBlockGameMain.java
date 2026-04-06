@@ -75,6 +75,7 @@ public class FallingBlockGameMain
 	
 	private final int STANDARD_DESCEND_INTERVAL = 1000;
 	private final int KEYPRESS_MOVE_INTERVAL = 50;
+	private final int KEYPRESS_HORIZONTAL_INTERVAL = 100;
 	
 	private final int ROTATE_ANGLE = 90;
 	
@@ -90,7 +91,7 @@ public class FallingBlockGameMain
 		boolean updateDisplay = false;
 		timeText.UpdateText(String.valueOf((System.currentTimeMillis() / 1000) - startingTime));
 		
-		if (System.currentTimeMillis() > timeOfLastMoveHorizontal + KEYPRESS_MOVE_INTERVAL
+		if (System.currentTimeMillis() > timeOfLastMoveHorizontal + KEYPRESS_HORIZONTAL_INTERVAL
 				&& directionInput[1] != 0)
 		{
 			MoveShapeHorizontal(directionInput[1]);

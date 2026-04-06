@@ -126,51 +126,58 @@ public class SlidePuzzleGameMain implements Runnable, KeypressReceiver
 	
 	public void MoveSelector(int[] input)
 	{
-		int oldSelectorX = selectorX;
-		int oldSelectorY = selectorY;
-		selectorX += input[1];
-		if (selectorX >= GridConfiguration.GRID_WIDTH_CELLS)
+		if (isRunning)
 		{
-			selectorX = GridConfiguration.GRID_WIDTH_CELLS - 1;
+			int oldSelectorX = selectorX;
+			int oldSelectorY = selectorY;
+			selectorX += input[1];
+			if (selectorX >= GridConfiguration.GRID_WIDTH_CELLS)
+			{
+				selectorX = GridConfiguration.GRID_WIDTH_CELLS - 1;
+			}
+			else if (selectorX < 0)
+			{
+				selectorX = 0;
+			}
+			
+			selectorY -= input[0];
+			if (selectorY >= GridConfiguration.GRID_HEIGHT_CELLS)
+			{
+				selectorY = GridConfiguration.GRID_HEIGHT_CELLS - 1;
+			}
+			else if (selectorY < 0)
+			{
+				selectorY = 0;
+			}
+			selectorObject.MoveObject(CalculateTilePosition(selectorX), CalculateTilePosition(selectorY));
+			RenderableObject[] objects = {tileGrid[oldSelectorY][oldSelectorX].GetImageObject(), selectorObject};
+			mainGameCanvas.UpdateDisplay(objects, 0x000000, false);
 		}
-		else if (selectorX < 0)
-		{
-			selectorX = 0;
-		}
-		
-		selectorY -= input[0];
-		if (selectorY >= GridConfiguration.GRID_HEIGHT_CELLS)
-		{
-			selectorY = GridConfiguration.GRID_HEIGHT_CELLS - 1;
-		}
-		else if (selectorY < 0)
-		{
-			selectorY = 0;
-		}
-		selectorObject.MoveObject(CalculateTilePosition(selectorX), CalculateTilePosition(selectorY));
-		RenderableObject[] objects = {tileGrid[oldSelectorY][oldSelectorX].GetImageObject(), selectorObject};
-		mainGameCanvas.UpdateDisplay(objects, 0x000000, false);
 	}
 	
 	private void ActivateSelector()
 	{
-		if (selectedTile == null)
+		if (isRunning)
 		{
-			selectedTile = tileGrid[selectorY][selectorX];
-			selectorObject.ReplaceImage(selectedImage);
-			RenderableObject[] objects = {selectorObject};
-			mainGameCanvas.UpdateDisplay(objects, 0x000000, false);
-		}
-		else
-		{
-			selectorObject.ReplaceImage(deselectedImage);
-			SwapTiles();
-			if (CheckForCompletion())
+			if (selectedTile == null)
 			{
-				isRunning = false;
-				renderArray.RemoveItem(selectorObject);
-				renderArray.AddItem(new TextObject("Puzzle Complete", 0xFFFFFF, textFont, 0, 300));
-				mainGameCanvas.UpdateDisplay(renderArray.GetArray(), 0x000000, false);
+				selectedTile = tileGrid[selectorY][selectorX];
+				selectorObject.ReplaceImage(selectedImage);
+				RenderableObject[] objects = {selectorObject};
+				mainGameCanvas.UpdateDisplay(objects, 0x000000, false);
+			}
+			else
+			{
+				selectorObject.ReplaceImage(deselectedImage);
+				SwapTiles();
+				if (CheckForCompletion())
+				{
+					isRunning = false;
+					mainGameCanvas.DisableKeypressReceiver();
+					renderArray.RemoveItem(selectorObject);
+					renderArray.AddItem(new TextObject("Puzzle Complete", 0xFFFFFF, textFont, 0, 300));
+					mainGameCanvas.UpdateDisplay(renderArray.GetArray(), 0x000000, false);
+				}
 			}
 		}
 	}
@@ -209,27 +216,27 @@ public class SlidePuzzleGameMain implements Runnable, KeypressReceiver
 
 	public void KeyPress(int keyCode) 
 	{
-		if (keyCode == Keycodes.KEY_UP)
+		if (keyCode == Keycodes.KEY_UP || keyCode == Keycodes.KEY_2)
 		{
 			int[] input = {1, 0};
 			MoveSelector(input);
 		}
-		else if (keyCode == Keycodes.KEY_DOWN)
+		else if (keyCode == Keycodes.KEY_DOWN || keyCode == Keycodes.KEY_8)
 		{
 			int[] input = {-1, 0};
 			MoveSelector(input);
 		}
-		else if (keyCode == Keycodes.KEY_LEFT)
+		else if (keyCode == Keycodes.KEY_LEFT || keyCode == Keycodes.KEY_4)
 		{
 			int[] input = {0, -1};
 			MoveSelector(input);
 		}
-		else if (keyCode == Keycodes.KEY_RIGHT)
+		else if (keyCode == Keycodes.KEY_RIGHT || keyCode == Keycodes.KEY_6)
 		{
 			int[] input = {0, 1};
 			MoveSelector(input);
 		}
-		else if (keyCode == Keycodes.KEY_CONFIRM)
+		else if (keyCode == Keycodes.KEY_CONFIRM || keyCode == Keycodes.KEY_5)
 		{
 			ActivateSelector();
 		}

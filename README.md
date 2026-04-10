@@ -10,10 +10,24 @@ UML Class Diagram for the basic framework. ExampleGame represents a game interac
 This program is designed for Java-capable mobile phones with a 240x320 screen and will be tested using the DefaultColorPhone device profile using the [Sun Wireless Toolkit](https://www.oracle.com/java/technologies/sun-java-wireless-toolkit.html) and using a Sony Ericsson Zylo.
 
 ### Games present in the artefact
-#### Platformer
-#### Turn-based battle
-#### Falling block puzle
-#### Slide puzzle
+#### Falling block game
+![UML Class Diagram](./media/completed_falling.png)
+#### Tile Puzzle
+![UML Class Diagram](./media/completed_tile.png)
+
+**Running the artefact on Windows is highly reccommended as the development environment has multiple stability issues on modern Linux distributions**
+## Running the artefact without installing a full development environment
+### Running a precompiled release
+* Download [KEmulator nnmod](https://nnproject.cc/kem/)
+*
+### Running from source code
+#### Windows
+* Download and extract [Temurin OpenJDK 8 32-bit]()
+* Download and install [Sun Wireless Toolkit 2.5.2](https://www.oracle.com/java/technologies/sun-java-wireless-toolkit.html). Set the jdk directory to your exctracted 32bit Java
+* Launch Sun Wireless Toolkit, select "New Project"
+* Name the project Dissertation and set the MIDlet class name to `uk.ac.falmouth.tr299738.dissertation.Main`
+* Navigate to %USERPROFILE%\j2mewtk\apps\Dissertation and paste the files from this repository into the folder
+* The program can now be run using the "Run" button in Sun Wireless Toolkit
 ## Setting up a Java ME development environment
 ### Linux
 **Running this in an Ubuntu 24.04 container is highly reccommended as I've encountered issues running this in other distributions**

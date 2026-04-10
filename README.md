@@ -10,16 +10,20 @@ UML Class Diagram for the basic framework. ExampleGame represents a game interac
 This program is designed for Java-capable mobile phones with a 240x320 screen and will be tested using the DefaultColorPhone device profile using the [Sun Wireless Toolkit](https://www.oracle.com/java/technologies/sun-java-wireless-toolkit.html) and using a Sony Ericsson Zylo.
 
 ### Games present in the artefact
-#### Falling block game
-![UML Class Diagram](./media/completed_falling.png)
-#### Tile Puzzle
-![UML Class Diagram](./media/completed_tile.png)
+* Falling Block Game
+* TIle Puzzle Game
+
+![An image of the falling block game](./media/completed_falling.png)
+![An image of the tile puzzle game](./media/completed_tile.png)
+
 
 **Running the artefact on Windows is highly reccommended as the development environment has multiple stability issues on modern Linux distributions**
 ## Running the artefact without installing a full development environment
-### Running a precompiled release
+### Running a precompiled release (reccommended)
+* Download the [Latest Release](https://github.falmouth.ac.uk/GA-Undergrad-Student-Work-25-26/comp302-303-artefact-2304897/releases)
 * Download [KEmulator nnmod](https://nnproject.cc/kem/)
-*
+* In KEmulator nnmod, navigate to Midlet -> Load jar
+* Select Dissertation.jar
 ### Running from source code
 #### Windows
 * Download and extract [Temurin OpenJDK 8 32-bit]()
@@ -29,6 +33,18 @@ This program is designed for Java-capable mobile phones with a 240x320 screen an
 * Navigate to %USERPROFILE%\j2mewtk\apps\Dissertation and paste the files from this repository into the folder
 * The program can now be run using the "Run" button in Sun Wireless Toolkit
 ## Setting up a Java ME development environment
+### Windows
+* Download and extract [Temurin OpenJDK 8 32-bit]()
+* Download and install [Sun Wireless Toolkit 2.5.2](https://www.oracle.com/java/technologies/sun-java-wireless-toolkit.html). Set the jdk directory to your exctracted 32bit Java
+* Download [Eclipse Kepler SR2 32-bit](https://www.eclipse.org/downloads/packages/release/kepler/sr2)
+* Download [EclipseME](https://sourceforge.net/projects/eclipseme/)
+* In eclipse.ini add the line -vm <path to 32-bit openjdk>
+* In Eclipse, go to Help -> Install New Software... -> Add... and add EclipseME as a local site and go throught the steps to install it
+* Enter Eclipse preferences (Window -> Preferences) and go to the J2ME Device Management page. Select import and select the Sun WTK directory as the search directory. Refresh the device list and then finish. Ensure the default device is DefaultColorPhone
+* In Eclipse settings, go to Java -> Installed JREs and add the 32-bit openjdk and set it as default
+
+All images and artwork created as part of the artefact are licensed under CC BY-NC-SA 4.0
+
 ### Linux
 **Running this in an Ubuntu 24.04 container is highly reccommended as I've encountered issues running this in other distributions**
 
@@ -43,13 +59,3 @@ This program is designed for Java-capable mobile phones with a 240x320 screen an
 * In Eclipse, go to Help -> Install New Software... -> Add... and add EclipseME as a local site and go throught the steps to install it
 * Enter Eclipse preferences (Window -> Preferences) and go to the J2ME Device Management page. Select import and select the Sun WTK directory as the search directory. Refresh the device list and then finish. Ensure the default device is DefaultColorPhone
 * In Eclipse settings, go to Java -> Installed JREs and add the Java 8u202 i586 and set it as default
-
-### Windows
-* Download and extract [Temurin OpenJDK 8 32-bit]()
-* Download and install [Sun Wireless Toolkit 2.5.2](https://www.oracle.com/java/technologies/sun-java-wireless-toolkit.html). Set the jdk directory to your exctracted 32bit Java
-* Download [Eclipse Kepler SR2 32-bit](https://www.eclipse.org/downloads/packages/release/kepler/sr2)
-* Download [EclipseME](https://sourceforge.net/projects/eclipseme/)
-* In eclipse.ini add the line -vm <path to 32-bit openjdk>
-* In Eclipse, go to Help -> Install New Software... -> Add... and add EclipseME as a local site and go throught the steps to install it
-* Enter Eclipse preferences (Window -> Preferences) and go to the J2ME Device Management page. Select import and select the Sun WTK directory as the search directory. Refresh the device list and then finish. Ensure the default device is DefaultColorPhone
-* In Eclipse settings, go to Java -> Installed JREs and add the 32-bit openjdk and set it as default

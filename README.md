@@ -2,7 +2,7 @@
 ## Overview of the artefact
 This artefact is an application programmed in Java Micro Edition targetting the [MIDP 2.0](https://docs.oracle.com/javame/config/cldc/ref-impl/midp2.0/jsr118/overview-summary.html) platform. It consists of four games designed to assess the useability of Java-capable feature phones. 
 
-The application is comprised of two major components: a simple framework consisting of various functions required for the games to function such as input handling and rendering to the screen. The other major component will be the four games, making use of this framework. 
+The application is comprised of two major components: a simple framework consisting of various functions required for the games to function such as input handling and rendering to the screen. The other major component will be two games, making use of this framework. 
 
 UML Class Diagram for the basic framework. ExampleGame represents a game interacting with this system that uses both TextObjects and SpriteObjects.
 ![UML Class Diagram](./media/uml.png)
@@ -20,10 +20,16 @@ This program is designed for Java-capable mobile phones with a 240x320 screen an
 **Running the artefact on Windows is highly reccommended as the development environment has multiple stability issues on modern Linux distributions**
 ## Running the artefact without installing a full development environment
 ### Running a precompiled release (reccommended)
+#### Emulator
 * Download the [Latest Release](https://github.falmouth.ac.uk/GA-Undergrad-Student-Work-25-26/comp302-303-artefact-2304897/releases)
 * Download [KEmulator nnmod](https://nnproject.cc/kem/)
 * In KEmulator nnmod, navigate to Midlet -> Load jar
 * Select Dissertation.jar
+#### Real Hardware
+The Process on installing a Java application will likely differ from device to device so specific instructions on installing the application cannot be included here.
+
+Running this application requires a device with a colour screen and a resolution of 240x320. Other resolutions  and screen types are untested.
+This application was developed for a Sony Ericsson Zylo, performance issues may be encountered when running it on anm older or lower end device
 ### Running from source code
 #### Windows
 * Download and extract [Temurin OpenJDK 8 32-bit]()

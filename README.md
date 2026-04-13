@@ -7,7 +7,7 @@ The application is comprised of two major components: a simple framework consist
 UML Class Diagram for the basic framework. ExampleGame represents a game interacting with this system that uses both TextObjects and SpriteObjects.
 ![UML Class Diagram](./media/uml.png)
 
-This program is designed for Java-capable mobile phones with a 240x320 screen and will be tested using the DefaultColorPhone device profile using the [Sun Wireless Toolkit](https://www.oracle.com/java/technologies/sun-java-wireless-toolkit.html) and using a Sony Ericsson Zylo.
+This program is designed for Java-capable mobile phones with a 240x320 screen and was be tested using the DefaultColorPhone device profile using the [Sun Wireless Toolkit](https://www.oracle.com/java/technologies/sun-java-wireless-toolkit.html) and using a Sony Ericsson Zylo.
 
 ### Games present in the artefact
 * Falling Block Game
@@ -26,10 +26,10 @@ This program is designed for Java-capable mobile phones with a 240x320 screen an
 * In KEmulator nnmod, navigate to Midlet -> Load jar
 * Select Dissertation.jar
 #### Real Hardware
-The Process on installing a Java application will likely differ from device to device so specific instructions on installing the application cannot be included here.
+The Process on installing a Java application will likely differ from device to device so specific instructions on installing the application will not be included here.
 
 Running this application requires a device with a colour screen and a resolution of 240x320. Other resolutions  and screen types are untested.
-This application was developed for a Sony Ericsson Zylo, performance issues may be encountered when running it on anm older or lower end device
+This application was developed for a Sony Ericsson Zylo, performance issues may be encountered when running it on an older or lower end device
 ### Running from source code
 #### Windows
 * Download and extract [Temurin OpenJDK 8 32-bit]()

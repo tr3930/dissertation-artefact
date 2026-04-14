@@ -10,8 +10,8 @@ This program is designed for Java-capable mobile phones with a 240x320 screen an
 * Falling Block Game
 * TIle Puzzle Game
 
-![An image of the falling block game](./media/completed_falling.png)
-![An image of the tile puzzle game](./media/completed_tile.png)
+![An image of the falling block game](./documantation/media/completed_falling.png)
+![An image of the tile puzzle game](./documentation/media/completed_tile.png)
 
 
 **Running the artefact on Windows is highly reccommended as the development environment has multiple stability issues on modern Linux distributions**

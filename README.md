@@ -4,9 +4,6 @@ This artefact is an application programmed in Java Micro Edition targetting the 
 
 The application is comprised of two major components: a simple framework consisting of various functions required for the games to function such as input handling and rendering to the screen. The other major component will be two games, making use of this framework. 
 
-UML Class Diagram for the basic framework. ExampleGame represents a game interacting with this system that uses both TextObjects and SpriteObjects.
-![UML Class Diagram](./media/uml.png)
-
 This program is designed for Java-capable mobile phones with a 240x320 screen and was be tested using the DefaultColorPhone device profile using the [Sun Wireless Toolkit](https://www.oracle.com/java/technologies/sun-java-wireless-toolkit.html) and using a Sony Ericsson Zylo.
 
 ### Games present in the artefact

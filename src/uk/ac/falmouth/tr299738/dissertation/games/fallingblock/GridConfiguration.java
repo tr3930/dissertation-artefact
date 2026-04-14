@@ -1,5 +1,6 @@
 package uk.ac.falmouth.tr299738.dissertation.games.fallingblock;
 
+//Constant configuration values for falling block game grid
 public class GridConfiguration 
 {
 	public static final int GRID_WIDTH_CELLS = 10;

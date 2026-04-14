@@ -25,6 +25,7 @@ public class FallingBlockGameMain
 		linesText = new TextObject("0", textColour, gameFont, 170, 16);
 		timeText = new TextObject("0", textColour, gameFont, 170, 53);
 		renderArray = new CanvasRenderableArray();
+		//Add background UI elements to canvas renderable array
 		renderArray.AddItem(new ImageObject("/images/fallingblock/bg.png", 0, 0));
 		renderArray.AddItem(new TextObject("Lines:", 0xFFFFFF, gameFont, 170, 3));
 		renderArray.AddItem(new TextObject("Time:", 0xFFFFFF, gameFont, 170, 40));
@@ -54,9 +55,11 @@ public class FallingBlockGameMain
 	BlockTile[] currentShape = new BlockTile[0];
 	int currentShapeId;
 	
+	//UI text objects for cleared lines and time played
 	TextObject linesText;
 	TextObject timeText;
  	
+	//Defining text peoperties
 	Font gameFont = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, Font.SIZE_MEDIUM);
 	int textColour = 0xFFFFFF;
 	
@@ -89,11 +92,15 @@ public class FallingBlockGameMain
 	{
 		int[] directionInput = CheckDirectionalInput();
 		boolean updateDisplay = false;
+
+		//Update time played text
 		timeText.UpdateText(String.valueOf((System.currentTimeMillis() / 1000) - startingTime));
 		
+		//Check for horizontal input and if the time since last horizontal is abov the minimum threshold
 		if (System.currentTimeMillis() > timeOfLastMoveHorizontal + KEYPRESS_HORIZONTAL_INTERVAL
 				&& directionInput[1] != 0)
 		{
+			//Horizontal movement
 			MoveShapeHorizontal(directionInput[1]);
 			timeOfLastMoveHorizontal = System.currentTimeMillis();
 			updateDisplay = true;
@@ -103,6 +110,7 @@ public class FallingBlockGameMain
 		{
 			if (!rotatedLastFrame)
 			{
+				//Shape rotation
 				RotateCurrentShape();
 				rotatedLastFrame = true;
 				updateDisplay = true;
@@ -120,6 +128,8 @@ public class FallingBlockGameMain
 		{
 			timeOfLastMoveDown = System.currentTimeMillis();
 			DescendShape();
+
+			//Check if the current shape has been cleared, if so create a new shape
 			if (currentShape.length == 0)
 			{
 				AddNewShapeToGrid(CreateShape());
@@ -130,6 +140,7 @@ public class FallingBlockGameMain
 			}
 			updateDisplay = true;
 		}
+		//Render a frame if a change in the display has occurred
 		if (updateDisplay)
 		{
 			mainGameCanvas.UpdateDisplay(renderArray.GetArray(), 0xffffff, true);
@@ -197,12 +208,14 @@ public class FallingBlockGameMain
 		
 	}
 	
+	//Handles horizontal movement of shapes
 	public void MoveShapeHorizontal(int cellChange)
 	{
 		boolean moveShape = true;
 		
 		for (int i = 0; i < currentShape.length; i ++)
 		{
+			//Out of grid bounds check
 			if (currentShape[i].gridCellX + cellChange >= GridConfiguration.GRID_WIDTH_CELLS ||
 					currentShape[i].gridCellX + cellChange < 0)
 			{
@@ -211,6 +224,7 @@ public class FallingBlockGameMain
 			}
 			else
 			{
+				//Check for collision with another shape
 				if (gameGrid[currentShape[i].gridCellY][currentShape[i].gridCellX + cellChange] != null)
 				{
 					if (gameGrid[currentShape[i].gridCellY][currentShape[i].gridCellX + cellChange].GetShapeId() != currentShapeId)
@@ -222,6 +236,7 @@ public class FallingBlockGameMain
 			}
 		}
 		
+		//Move the shape
 		if (moveShape)
 		{
 			MoveShape(cellChange, 0);
@@ -230,10 +245,12 @@ public class FallingBlockGameMain
 	
 	public void MoveShape(int movementX, int movementY)
 	{
+		//Chear the shape from the grid
 		for (int i = 0; i < currentShape.length; i++)
 		{
 			gameGrid[currentShape[i].gridCellY][currentShape[i].gridCellX] = null;
 		}
+		//Place the shape in it's new grid position
 		for (int i = 0; i < currentShape.length; i++)
 		{
 			gameGrid[currentShape[i].gridCellY + movementY][currentShape[i].gridCellX + movementX] = currentShape[i];
@@ -241,11 +258,13 @@ public class FallingBlockGameMain
 		}
 	}
 	
+	//Creating a shape
 	public BlockTile[] CreateShape()
 	{
 		BlockTile[] shape = new BlockTile[4];
-		int[][] shapeConfiguration = shapeStartingConfigurations[random.nextInt(shapeStartingConfigurations.length)];
-		String blockSpriteImage = blockSpriteImages[random.nextInt(blockSpriteImages.length)];
+		int[][] shapeConfiguration = shapeStartingConfigurations[random.nextInt(shapeStartingConfigurations.length)]; //Select shape
+		String blockSpriteImage = blockSpriteImages[random.nextInt(blockSpriteImages.length)]; //Select random shape colour
+		//Create block tiles
 		for (int i = 0; i < 4; i++)
 		{
 			shape[i] = new BlockTile(currentShapeId + 1, blockSpriteImage, shapeConfiguration[i][1], shapeConfiguration[i][0], 
@@ -254,10 +273,13 @@ public class FallingBlockGameMain
 		return shape;
 	}
 	
+	//Add a new shape to the game grid
 	private void AddNewShapeToGrid(BlockTile[] shapeToAdd)
 	{
 		currentShapeId++;
 		boolean failGame = false;
+
+		//Check if the shape collides with another
 		for (int i = 0; i < shapeToAdd.length; i++)
 		{
 			if (gameGrid[shapeToAdd[i].gridCellY][shapeToAdd[i].gridCellX] != null)
@@ -270,6 +292,7 @@ public class FallingBlockGameMain
 			}
 		}
 		
+		//End the game if a collision has been detected
 		if (failGame)
 		{
 			isGameRunning = false;
@@ -277,7 +300,7 @@ public class FallingBlockGameMain
 			renderArray.AddItem(new TextObject("Game Failed", textColour, gameFont, 0, 300));
 			mainGameCanvas.UpdateDisplay(renderArray.GetArray(), 0x000000, false);
 		}
-		else
+		else //Add the shape to the grid
 		{
 			currentShape = shapeToAdd;
 			timeOfLastMoveDown = System.currentTimeMillis();
@@ -287,9 +310,11 @@ public class FallingBlockGameMain
 	
 	private void RotateCurrentShape()
 	{
+		//Get shape centre position
 		int centreX = currentShape[0].gridCellX;
 		int centreY = currentShape[0].gridCellY;
 		
+		//Arrays to store new X and Y for shapes
 		int[] rotatedXValues = new int[4];
 		int[] rotatedYValues = new int[4];
 		
@@ -297,14 +322,17 @@ public class FallingBlockGameMain
 		
 		for (int i = 0; i < currentShape.length; i++)
 		{
+			//Calculate new X and Y values
 			rotatedXValues[i] = currentShape[i].CalculateRotatedRelativeX(ROTATE_ANGLE) + centreX;
 			rotatedYValues[i] = currentShape[i].CalculateRotatedRelativeY(ROTATE_ANGLE) + centreY;
+			//Grid Bounds checking
 			if (rotatedXValues[i] < 0 || rotatedXValues[i] >= GridConfiguration.GRID_WIDTH_CELLS
 					|| rotatedYValues[i] < 0 || rotatedYValues[i] >= GridConfiguration.GRID_HEIGHT_CELLS)
 			{
 				canRotate = false;
 				break;
 			}
+			//Shape collision checking
 			if (gameGrid[rotatedYValues[i]][rotatedXValues[i]] != null)
 			{
 				if (gameGrid[rotatedYValues[i]][rotatedXValues[i]].GetShapeId() != currentShapeId)
@@ -317,10 +345,12 @@ public class FallingBlockGameMain
 		
 		if (canRotate)
 		{
+			//Clear current shape in grid
 			for (int i = 0; i < currentShape.length; i++)
 			{
 				gameGrid[currentShape[i].gridCellY][currentShape[i].gridCellX] = null;
 			}
+			//Move shape tiles
 			for (int i = 0; i < currentShape.length; i++)
 			{
 				currentShape[i].MoveCell(rotatedXValues[i], rotatedYValues[i]);
@@ -331,9 +361,10 @@ public class FallingBlockGameMain
 		}
 	}
 	
+	//Shape landing
 	private void LandShape()
 	{
-		currentShape = new BlockTile[0];
+		currentShape = new BlockTile[0]; //Clear currentshape
 		ClearCompletedLines();
 	}
 	
@@ -343,9 +374,11 @@ public class FallingBlockGameMain
 		int[] lineMovementAmount = new int[GridConfiguration.GRID_HEIGHT_CELLS];
 		int maxLineMovement = 0;
 		
+		//Calculating the amount of cells each line needs to move by
 		for (int y = 0; y < GridConfiguration.GRID_HEIGHT_CELLS; y++)
 		{
 			boolean completedLine = true;
+			//Check for empty grid cells
 			for (int x = 0; x < GridConfiguration.GRID_WIDTH_CELLS; x++)
 			{
 				if (gameGrid[y][x] == null)
@@ -356,6 +389,7 @@ public class FallingBlockGameMain
 			if (completedLine)
 			{
 				gridRequiresMoving = true;
+				//Increase the movement amount for every above line
 				for (int i = 0; i < y; i++)
 				{
 					lineMovementAmount[i]++;
@@ -367,18 +401,20 @@ public class FallingBlockGameMain
 				gameGrid[y] = new BlockTile[GridConfiguration.GRID_WIDTH_CELLS];
 			}
 		}
-		completedLines += lineMovementAmount[0];
+		completedLines += lineMovementAmount[0]; //Increment completed lines counter
 		linesText.UpdateText(String.valueOf(completedLines));
 		if (gridRequiresMoving)
 		{
 			for (int i = 0; i < GridConfiguration.GRID_HEIGHT_CELLS; i++)
 			{
 				int gridIndex = GridConfiguration.GRID_HEIGHT_CELLS - i - 1;
+				//Move grid lines
 				if (lineMovementAmount[gridIndex] != 0)
 				{
-					gameGrid[gridIndex + lineMovementAmount[gridIndex]] = gameGrid[gridIndex];
-					gameGrid[gridIndex] = new BlockTile[GridConfiguration.GRID_WIDTH_CELLS];
+					gameGrid[gridIndex + lineMovementAmount[gridIndex]] = gameGrid[gridIndex]; //move line to new location
+					gameGrid[gridIndex] = new BlockTile[GridConfiguration.GRID_WIDTH_CELLS]; //clear old location
 					
+					//Move each block tile in the line
 					for (int x = 0; x < GridConfiguration.GRID_WIDTH_CELLS; x++)
 					{
 						if (gameGrid[gridIndex + lineMovementAmount[gridIndex]][x] != null)

@@ -31,15 +31,19 @@ public class BlockTile
 		return shapeId;
 	}
 	
+	//Move the tile in the grid
 	public void MoveCell(int newCellX, int newCellY)
 	{
+		//Update internal reference for grid cell
 		gridCellX = newCellX;
 		gridCellY = newCellY;
 		
+		//Move sprite
 		spriteObject.MoveObject(GridConfiguration.CalcualateXPositionForGridCell(gridCellX),
 				GridConfiguration.CalcualateYPositionForGridCell(gridCellY));
 	}
 	
+	//Functions for returning positions
 	public int GetRelativeOriginX()
 	{
 		return relativeOriginX;
@@ -55,7 +59,7 @@ public class BlockTile
 		return spriteObject;
 	}
 	
-	
+	//Calculating shape rotations
 	//Rotations use the equations outlined at: https://academo.org/demos/rotation-about-point/
 	public int CalculateRotatedRelativeX(double angle)
 	{
